@@ -1,0 +1,13 @@
+# 1. Automatycznie przekieruj wszystkie pliki pomocnicze do folderu .build
+$out_dir = '.build';
+
+# 2. ROZWIĄZANIE PROBLEMU ŚCIEŻKI:
+# Mówi LaTeX-owi, że jeśli szuka folderu "Dyplom-styl", ma go szukać w obecnym katalogu (.)
+$ENV{'TEXINPUTS'} = '..:.;';
+
+# 3. Wymuś używanie silnika Biber do bibliografii (potrzebne w szablonie ZUT)
+$biber = 'biber %O %S';
+
+# 4. Generuj plik PDF przy użyciu standardowego pdflatex
+$pdf_mode = 1;
+
