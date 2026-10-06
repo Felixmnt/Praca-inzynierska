@@ -60,6 +60,7 @@ Model paramteyczny traktu głosowego, w artykule jest też kilka gotowych funkcj
 [A parametric model of the vocal tract area function for vowel and consonant simulation](scihub)
 
 
+
 Arytkuł modelu głośni:
 [Stochastic models of glottal pulses from the Rosenberg and Liljencrants-Fant models with unified parameters](https://www.sciencedirect.com/science/article/pii/S0885230821000322)
 
