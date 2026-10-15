@@ -1,4 +1,14 @@
 import numpy as np
+from scipy.io import wavfile
+import matplotlib.pyplot as plt
+from scipy.io.wavfile import write
+import random
+
+
+PATH_SOUND="Praca-inzynierska/sound/"
+PATH_PICS="Praca-inzynierska/Pics/"
+
+
 tubeSectionArea_incm2_A =  [0.56,0.62,0.66,0.78,
                           0.97,1.16,1.12,0.82,
                           0.55,0.45,0.37,0.29,
@@ -12,15 +22,18 @@ tubeSectionArea_incm2_A =  [0.56,0.62,0.66,0.78,
                           4.55,4.52,4.71,4.72];
 
 
-# so v and p how to mar in code which i tis -> by indexing? how to mark in code which is ahalf which is whole, how to keep track of space?
-#esp for thosand points, how to keep track of irregural shapes
-#how to track half time steps? is time just dimention?
-#why half steps even?
+s = [
+    0.49, 0.49, 0.63, 0.64, 0.83, 2.26, 2.51, 2.53, 2.77, 2.85,
+    3.11, 3.42, 3.31, 3.69, 3.54, 3.74, 4.18, 4.56, 4.98, 5.23,
+    5.18, 5.80, 5.67, 4.82, 4.39, 3.82, 2.89, 2.48, 1.81, 1.38,
+    0.98, 0.57, 0.45, 0.34, 0.03, 0.01, 0.01, 0.01, 0.34, 2.13,
+    1.96, 1.24, 0.76, 0.33, 0.377
+]
 
 
 air_dens=0.001204#g/cm3
 sound_speed=34300#cm/s
-
+fs=16e3#hz
 
 
 def area2impedance(area_func,area_func_imp):
@@ -28,8 +41,6 @@ def area2impedance(area_func,area_func_imp):
     area_func=np.array(area_func)
     area_func_imp[:]=(sound_speed*air_dens)/area_func[:]
 
-#print(tract)
-#print(tubeSectionArea_incm2_A)
 
 
 def init_tract(Z,r):
@@ -44,23 +55,16 @@ def get_steps(sim_time,section_len):
     return time_per_setion/sim_time
 
 
-def sim(sim_time,coefs,inpt,outpt):
-
-    #pressure p in section k equals:
-    #
-
-
-    pass
 
 
 
 
-
-
-
-
+tract_len=45#change to read it from area function
 size=10
-P=np.zeros(44)#full
+Pf=np.zeros(tract_len)
+Pb=np.zeros(tract_len)
+Pft=np.zeros(tract_len)
+Pbt=np.zeros(tract_len)
 v=[0,0,0,0,0,0,0,0,0,0]#half timesteps
 
 
@@ -69,26 +73,72 @@ v=[0,0,0,0,0,0,0,0,0,0]#half timesteps
 
 
 
-#for i in range(0,)
-
-pass
-sim_time=5
-
 nt=1
-tract=np.zeros(44,dtype=np.double)
 
 
-area2impedance(tubeSectionArea_incm2_A,tract)
+tract=np.zeros(tract_len,dtype=np.double)
 
-ref=np.zeros(43,dtype=np.double)
+
+#area2impedance(tubeSectionArea_incm2_A,tract)
+area2impedance(s,tract)
+
+ref=np.zeros(tract_len-1,dtype=np.double)
 
 #print(tract)
 init_tract(tract,ref)
 
-#print(ref)
+
+secs=4
+steps=int(fs*secs)#proabobbly should change it to be dependent on tract length
+p=np.zeros(steps)
+f0=120
+print(len(ref))
+print(len(Pf))
+for i in range(0,steps):
+
+
+    if(i<10000):
+        pass
+
+    #src=(random.random()) 
+    src=np.sin(( 2*np.pi*f0*i  )/fs)
+
+
+    Pft[1:]=Pf[:-1]*(1+ref[:])-Pb[1:]*ref[:]#update foward waves
+    Pbt[-1]=Pf[-1]*ref[-1]
+    Pbt[:-1]=ref[:]*Pf[:-1]+(1-ref[:])*Pb[1:]
+    
+    Pbt[-1] =Pf[-1]*0.9
+
+
+    Pft[0]=Pb[0]*0.99999+src
 
 
 
+    Pf=Pft.copy()
+    Pb=Pbt.copy()
 
 
+
+    p[i]=Pf[-1]#+Pb[-1]
+    
+
+#print(p[0:-1:100])
+
+if np.max(np.abs(p)) > 0:
+    p_n= p / np.max(np.abs(p))
+else:
+    p_n = p
+p_n=p_n
+
+#print((p_n[0:-1:10]*32767).astype(np.int16))
+
+write("120hz_sz.wav",int(fs),(p_n*32767).astype(np.int16))
+
+
+print(p.shape[0])
+plt.specgram(p_n,256,fs,scale='dB')
+
+plt.grid()
+plt.show()
 
