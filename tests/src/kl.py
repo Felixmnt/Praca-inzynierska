@@ -59,7 +59,7 @@ def get_steps(sim_time,section_len):
 
 
 
-tract_len=45#change to read it from area function
+tract_len=44#change to read it from area function
 size=10
 Pf=np.zeros(tract_len)
 Pb=np.zeros(tract_len)
@@ -79,8 +79,8 @@ nt=1
 tract=np.zeros(tract_len,dtype=np.double)
 
 
-#area2impedance(tubeSectionArea_incm2_A,tract)
-area2impedance(s,tract)
+area2impedance(tubeSectionArea_incm2_A,tract)
+#area2impedance(s,tract)
 
 ref=np.zeros(tract_len-1,dtype=np.double)
 
@@ -105,15 +105,15 @@ for i in range(0,steps):
 
 
     Pft[1:]=Pf[:-1]*(1+ref[:])-Pb[1:]*ref[:]#update foward waves
-    Pbt[-1]=Pf[-1]*ref[-1]
     Pbt[:-1]=ref[:]*Pf[:-1]+(1-ref[:])*Pb[1:]
     
     Pbt[-1] =Pf[-1]*0.9
 
 
     Pft[0]=Pb[0]*0.99999+src
-
-
+    Pft[-20]=random.random()*0.00003
+    #more lower freq
+    #base of sz kinda sounds like y
 
     Pf=Pft.copy()
     Pb=Pbt.copy()
@@ -133,7 +133,7 @@ p_n=p_n
 
 #print((p_n[0:-1:10]*32767).astype(np.int16))
 
-write("120hz_sz.wav",int(fs),(p_n*32767).astype(np.int16))
+write("120hz_a_sin_noise_20.wav",int(fs),(p_n*32767).astype(np.int16))
 
 
 print(p.shape[0])
