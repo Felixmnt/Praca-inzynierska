@@ -20,7 +20,7 @@
 - Dyplom-styl/ - kod źródłowy dokmentu na podstawie templatki, kompliacja za pomocą programu latexmk
 - main_code/ - kod źródłowy programu. Docelowo w cpp. 
 - tests/ - folder w którym są proste implementacje potencjalnie wykorzystywnaych algorytmów napisanych w pythonie, by upewnić się że logika jest poprawana, i lepiej zroumieć algorytmy.
-
+- pics/ - folder w którym zawate wyniki
 
 ### Obecny stan(5.10.26):
 
@@ -35,15 +35,34 @@
 - sposoby walidacji poprawnego działania fdtd (poza porównaniem do rozwiązań analitycznych dla prostych układów)
 - translacja funckji przekroju na siatkę fdtd(doczytać jak to robią w )
 
+kl:
+- obecnie dźwięk mocno metaliczny, brzmi fajowo ale nie przypomnia w ogóle głosek
+- dla głoski a symulacja się wycisza, o dziwo dla sz problem nie występuje(spektogramy ilustrujące w Pics/)
 
-### Plan tydzień 5.10.26-11.10.26
 
-[ ] skończyć anlaizę porównanwczą
-[ ] skończyć implementacje testową FDTD w jednym wymiarze
-[ ] rozpocząć pracę nad implementacją FDTD w dwóch wymiarach 
+### do zrobienia ogólnie:
+
+-  [ ] zacząć pisać wprowadzenie:
+    - [ ] zdefiniować problem
+    - [ ] opisać
+-  [ ] skończyć implementacje testową FDTD w jednym wymiarze
+
+### Plan tydzień 12.10.26-18.10.26
+
+-  [X] napisać podstawowe kl i wydobyć z niego dźwięk
+-  [ ] napisać source(lepszy iż sin)
+-  [ ] prównać obaca implementacje z bilbano
+-  [ ] uzależnić fs od długości traktu
 
 
 #### Najważniejsze źródła:
+
+
+Teoria syntezy:
+
+
+
+
 
 Książka/Kurs efektywnej implmentacji FDTD (napisana z myślą o symulacjach elektro-megnetycznych ale niektóre rozdziały są uniwersalne, a jeden jest nawet w całości poświęcony symulacjom akustycznym)
 [Understanding FDTD Method](https://eecs.wsu.edu/~schneidj/ufdtd/)

@@ -1,0 +1,19 @@
+\babel@toc {polish}{}\relax 
+\thispagestyle {empty}
+\contentsline {chapter}{Wstęp}{7}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Analiza porównawcza}{9}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Modele traktu głosowego}{9}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}story}{9}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Fant}{9}{subsection.1.1.2}%
+\contentsline {section}{\numberline {1.2}Metody symulacji zachowania fal}{9}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Kelly-Lochbaum/digital waveguide model}{9}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}FDTD}{9}{subsection.1.2.2}%
+\contentsline {chapter}{\numberline {2}Teroia artykulacyjnej syntezy mowy}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Funkcja prekroju}{11}{section.2.1}%
+\contentsline {chapter}{Podsumowanie}{12}{section.2.1}%
+\contentsline {chapter}{\textcolor {blueZUT}{Spis literatury}}{15}{chapter*.4}%
+\contentsline {section}{Książki}{15}{section*.5}%
+\contentsline {section}{Artykuły}{15}{section*.6}%
+\contentsline {section}{Źródła internetowe i inne}{15}{section*.7}%
+\contentsline {chapter}{\numberline {A}Dodatek}{19}{chapter.A}%
+\contentsfinish 
