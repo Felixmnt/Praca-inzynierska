@@ -22,14 +22,28 @@
 - tests/ - folder w którym są proste implementacje potencjalnie wykorzystywnaych algorytmów napisanych w pythonie, by upewnić się że logika jest poprawana, i lepiej zroumieć algorytmy.
 - pics/ - folder w którym zawate wyniki
 
-### Obecny stan(5.10.26):
+### kowencja nazywania plików
 
-- praca nad głównym programem nie została jeszcze rozpoczęta
-- trwa praca nad implmentacją FDTD 
-- trwa praca nas syntezą analizy porównawczej
+- F0_litera_srcfuncpulsefreq_noise/nothing.png/wav
+
+np. dla sz o częstotliwości podstawowej 100hz do którego użyto źródła 
+Rosenberga o pulsacji 200hz oraz dodano szum bedzie:
+
+- 100hz_sz_ros200hz_noise.png
+
+
+
+### Obecny stan(17.10.26):
+
+- dodano source rosenberga, z czasem sama funkcja źródła się rozjżdża, jutro się temu pryjrzę
+- spektogram testu wykonanego na a i wav są w odpowiednich folderach, brzmi dużo lepiej niż dla samego sin
+- tesowałem różne okresy dla funkcji najlepiej sprawdza się 1/400 s, z tego co wyczytałem to jest
+to mniej-więcej połowa podstawowego tonu (700-850hz) krtaniowego dla a (będę musiał o tym poczytać nie wiedziałe że coś takiego istnieje)
+
+
+
 
 #### Obecne problemy:
-
 
 - problem ze stabilnością obecneje testowej implmentacji fdtd 1D
 - sposoby walidacji poprawnego działania fdtd (poza porównaniem do rozwiązań analitycznych dla prostych układów)
@@ -39,6 +53,9 @@ kl:
 - obecnie dźwięk mocno metaliczny, brzmi fajowo ale nie przypomnia w ogóle głosek
 - dla głoski a symulacja się wycisza, o dziwo dla sz problem nie występuje(spektogramy ilustrujące w Pics/)
 
+
+ros:
+- funkcja się rozjeżdża z czasem
 
 ### do zrobienia ogólnie:
 
@@ -50,8 +67,8 @@ kl:
 ### Plan tydzień 12.10.26-18.10.26
 
 -  [X] napisać podstawowe kl i wydobyć z niego dźwięk
--  [ ] napisać source(lepszy iż sin)
--  [ ] prównać obaca implementacje z bilbano
+-  [X] napisać source(lepszy iż sin)
+-  [ ] prównać obecna implementacje z bilbano
 -  [ ] uzależnić fs od długości traktu
 
 

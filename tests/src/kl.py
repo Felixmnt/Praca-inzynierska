@@ -3,7 +3,7 @@ from scipy.io import wavfile
 import matplotlib.pyplot as plt
 from scipy.io.wavfile import write
 import random
-
+import source as sr
 
 PATH_SOUND="Praca-inzynierska/sound/"
 PATH_PICS="Praca-inzynierska/Pics/"
@@ -26,7 +26,7 @@ s = [
     0.49, 0.49, 0.63, 0.64, 0.83, 2.26, 2.51, 2.53, 2.77, 2.85,
     3.11, 3.42, 3.31, 3.69, 3.54, 3.74, 4.18, 4.56, 4.98, 5.23,
     5.18, 5.80, 5.67, 4.82, 4.39, 3.82, 2.89, 2.48, 1.81, 1.38,
-    0.98, 0.57, 0.45, 0.34, 0.03, 0.01, 0.01, 0.01, 0.34, 2.13,
+    0.98, 0.57, 0.45, 0.34, 0.03, 0.001, 0.001, 0.001, 0.34, 2.13,
     1.96, 1.24, 0.76, 0.33, 0.377
 ]
 
@@ -90,10 +90,24 @@ init_tract(tract,ref)
 
 secs=4
 steps=int(fs*secs)#proabobbly should change it to be dependent on tract length
+
+src_T=fs*sr.T0
+
+
 p=np.zeros(steps)
-f0=120
+
+
+
+f0=90
+
+
+
 print(len(ref))
 print(len(Pf))
+srcc=np.zeros(steps)
+
+
+
 for i in range(0,steps):
 
 
@@ -101,9 +115,10 @@ for i in range(0,steps):
         pass
 
     #src=(random.random()) 
-    src=np.sin(( 2*np.pi*f0*i  )/fs)
-
-
+    #src=np.exp(-(i - 30.) * (i - 30.) / 100.)#np.sin(( 2*np.pi*f0*i  )/fs)
+    #src=np.sin(( 2*np.pi*f0*i  )/fs)
+    src=sr.Ros_src(i,sr.T0,sr.Open_rat,fs)
+    srcc[i]=src
     Pft[1:]=Pf[:-1]*(1+ref[:])-Pb[1:]*ref[:]#update foward waves
     Pbt[:-1]=ref[:]*Pf[:-1]+(1-ref[:])*Pb[1:]
     
@@ -111,8 +126,7 @@ for i in range(0,steps):
 
 
     Pft[0]=Pb[0]*0.99999+src
-    Pft[-20]=random.random()*0.00003
-    #more lower freq
+    #Pft[-20]=random.random()*0.7    #more lower freq
     #base of sz kinda sounds like y
 
     Pf=Pft.copy()
@@ -132,9 +146,11 @@ else:
 p_n=p_n
 
 #print((p_n[0:-1:10]*32767).astype(np.int16))
+print(p_n[0:-1:100])
 
 write("120hz_a_sin_noise_20.wav",int(fs),(p_n*32767).astype(np.int16))
 
+#plt.plot(srcc)
 
 print(p.shape[0])
 plt.specgram(p_n,256,fs,scale='dB')
