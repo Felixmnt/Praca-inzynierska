@@ -1,39 +1,26 @@
 import numpy as np
-from scipy.io import wavfile
+from scipy import signal as si 
 import matplotlib.pyplot as plt
 from scipy.io.wavfile import write
+import plot as pl
 import random
+import area_stuff as ar
 import source as sr
 
 PATH_SOUND="Praca-inzynierska/sound/"
 PATH_PICS="Praca-inzynierska/Pics/"
 
 
-tubeSectionArea_incm2_A =  [0.56,0.62,0.66,0.78,
-                          0.97,1.16,1.12,0.82,
-                          0.55,0.45,0.37,0.29,
-                          0.21,0.15,0.16,0.25,
-                          0.34,0.43,0.54,0.61,
-                          0.67,0.98,1.76,2.75,
-                          3.52,4.08,4.74,5.61,
-                          6.60,7.61,8.48,9.06,
-                          9.29,9.26,9.06,8.64,
-                          7.91,6.98,6.02,5.13,
-                          4.55,4.52,4.71,4.72];
-
-
-s = [
-    0.49, 0.49, 0.63, 0.64, 0.83, 2.26, 2.51, 2.53, 2.77, 2.85,
-    3.11, 3.42, 3.31, 3.69, 3.54, 3.74, 4.18, 4.56, 4.98, 5.23,
-    5.18, 5.80, 5.67, 4.82, 4.39, 3.82, 2.89, 2.48, 1.81, 1.38,
-    0.98, 0.57, 0.45, 0.34, 0.03, 0.001, 0.001, 0.001, 0.34, 2.13,
-    1.96, 1.24, 0.76, 0.33, 0.377
-]
-
 
 air_dens=0.001204#g/cm3
-sound_speed=34300#cm/s
-fs=16e3#hz
+sound_speed=35300#cm/s
+#fs=16e3#hz
+
+def butter(signal,fs,cutf,type):
+
+    c1,c2=si.butter(N=4,Wn=cutf,fs=fs,btype=type)
+    return si.filtfilt(c1,c2,signal)
+
 
 
 def area2impedance(area_func,area_func_imp):
@@ -50,55 +37,57 @@ def init_tract(Z,r):
     r[:]=(Z[1:]-Z[:-1])/(Z[1:]+Z[:-1])
 
 
-def get_steps(sim_time,section_len):
-    time_per_setion=(section_len/sound_speed)
-    return time_per_setion/sim_time
+
+
+
+
+
+cur_letter=ar.a
+
+sections_num=len(cur_letter)
+tract_len=17.5#cm
+section_len=tract_len/sections_num#cm
+
+section_time=section_len/sound_speed
+fs=(sound_speed*sections_num)/(2*tract_len)
+
+print("fs:",fs)
+#fs=11100
+Pf=np.zeros(sections_num)
+Pb=np.zeros(sections_num)
+Pft=np.zeros(sections_num)
+Pbt=np.zeros(sections_num)
 
 
 
 
 
 
-tract_len=44#change to read it from area function
-size=10
-Pf=np.zeros(tract_len)
-Pb=np.zeros(tract_len)
-Pft=np.zeros(tract_len)
-Pbt=np.zeros(tract_len)
-v=[0,0,0,0,0,0,0,0,0,0]#half timesteps
+
+tract=np.zeros(sections_num,dtype=np.double)
 
 
-#two section
+area2impedance(cur_letter,tract)
 
-
-
-
-nt=1
-
-
-tract=np.zeros(tract_len,dtype=np.double)
-
-
-area2impedance(tubeSectionArea_incm2_A,tract)
-#area2impedance(s,tract)
-
-ref=np.zeros(tract_len-1,dtype=np.double)
-
+ref=np.zeros(sections_num-1,dtype=np.double)
 #print(tract)
+
+
+
 init_tract(tract,ref)
 
+ref_tmp=ref.copy()
 
 secs=4
-steps=int(fs*secs)#proabobbly should change it to be dependent on tract length
-
-src_T=fs*sr.T0
+steps=int(fs)*secs
+#src_T=fs*sr.T0
 
 
 p=np.zeros(steps)
 
 
 
-f0=90
+#f0=140
 
 
 
@@ -106,55 +95,82 @@ print(len(ref))
 print(len(Pf))
 srcc=np.zeros(steps)
 
+print(ref_tmp)
+
+#ref_chnage= np.zeros(ref.shape[0],dtype=np.double)
+rng = np.random.default_rng()
 
 
 for i in range(0,steps):
 
-
-    if(i<10000):
-        pass
-
     #src=(random.random()) 
     #src=np.exp(-(i - 30.) * (i - 30.) / 100.)#np.sin(( 2*np.pi*f0*i  )/fs)
-    #src=np.sin(( 2*np.pi*f0*i  )/fs)
-    src=sr.Ros_src(i,sr.T0,sr.Open_rat,fs)
-    srcc[i]=src
-    Pft[1:]=Pf[:-1]*(1+ref[:])-Pb[1:]*ref[:]#update foward waves
-    Pbt[:-1]=ref[:]*Pf[:-1]+(1-ref[:])*Pb[1:]
+
+    #sr.T0=
+
+   # sr.Open_rat=random.randrange(1,15,1)*(10**-2)
+    A=np.cos((i/fs)*np.pi*(1/2000)*2)#np.abs(i%40000-20000/40000)
     
-    Pbt[-1] =Pf[-1]*0.9
+    src=sr.Ros_src(i,sr.T0,sr.Open_rat,fs,A)
+    
+    srcc[i]=src
 
+    #ref_change=rng.uniform(-0.000, 0.000, size=ref.shape[0]//2)
+    #ref_tmp[:ref.shape[0]//2]=ref[:ref.shape[0]//2]+ref_change 
 
-    Pft[0]=Pb[0]*0.99999+src
-    #Pft[-20]=random.random()*0.7    #more lower freq
+    #src+ back wave reflected from glottis
+    Pft[0]=Pb[0]*0.85+src
+    
+    Pft[1:]=Pf[:-1]*(1+ref_tmp[:])-Pb[1:]*ref_tmp[:]#update foward waves
+    Pbt[:-1]=ref_tmp[:]*Pf[:-1]+(1-ref_tmp[:])*Pb[1:]
+    
+    #lip reflection of foward wave
+    Pbt[-1] =Pf[-1]*-0.75
+
+    #-11: szcelina dla sz
+    #a=random.randrange(0,1)
+    #Pft[-14]*=random.random()*0.7    #more lower freq
     #base of sz kinda sounds like y
 
-    Pf=Pft.copy()
-    Pb=Pbt.copy()
 
-
+    #damiping
+    Pf=Pft.copy()*0.999
+    Pb=Pbt.copy()*0.999
 
     p[i]=Pf[-1]#+Pb[-1]
     
 
 #print(p[0:-1:100])
 
+
 if np.max(np.abs(p)) > 0:
-    p_n= p / np.max(np.abs(p))
+    p_n=p/np.max(np.abs(p))
 else:
-    p_n = p
+    p_n=p
 p_n=p_n
 
 #print((p_n[0:-1:10]*32767).astype(np.int16))
-print(p_n[0:-1:100])
+#print(p_n[0:-1:10])
+#print("pn",len(p_n))
 
-write("120hz_a_sin_noise_20.wav",int(fs),(p_n*32767).astype(np.int16))
+
+#p_n=butter(p_n,fs,5000,'low')
+
 
 #plt.plot(srcc)
 
-print(p.shape[0])
-plt.specgram(p_n,256,fs,scale='dB')
+write("120hz_a_sin_noise_20.wav",int(fs),(p_n*32767).astype(np.int16))
 
-plt.grid()
-plt.show()
+
+#plt.plot(srcc)
+print(p.shape[0])
+#plt.specgram(srcc,256,fs,scale='dB')
+#plt.ylim(100,fs/2)
+
+pl.plot_mel(p_n,fs)
+#plt.specgram(p_n,256,fs,scale='dB')
+#plt.magnitude_spectrum(p_n,fs,scale='dB')
+
+#plt.grid()
+#plt.show()
 

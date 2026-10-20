@@ -33,12 +33,13 @@ Rosenberga o pulsacji 200hz oraz dodano szum bedzie:
 
 
 
-### Obecny stan(17.10.26):
+### Obecny stan(20.10.26):
 
-- dodano source rosenberga, z czasem sama funkcja źródła się rozjżdża, jutro się temu pryjrzę
-- spektogram testu wykonanego na a i wav są w odpowiednich folderach, brzmi dużo lepiej niż dla samego sin
-- tesowałem różne okresy dla funkcji najlepiej sprawdza się 1/400 s, z tego co wyczytałem to jest
-to mniej-więcej połowa podstawowego tonu (700-850hz) krtaniowego dla a (będę musiał o tym poczytać nie wiedziałe że coś takiego istnieje)
+- naprawiono source rosenberga
+- zaimplementowano skale melową
+- narazie testowałem na open/closed ratio 50:50 później poeksperymentuje z innymi proporcjami
+- parametry też narazie są arbitralne
+
 
 
 
@@ -50,12 +51,13 @@ to mniej-więcej połowa podstawowego tonu (700-850hz) krtaniowego dla a (będę
 - translacja funckji przekroju na siatkę fdtd(doczytać jak to robią w )
 
 kl:
-- obecnie dźwięk mocno metaliczny, brzmi fajowo ale nie przypomnia w ogóle głosek
-- dla głoski a symulacja się wycisza, o dziwo dla sz problem nie występuje(spektogramy ilustrujące w Pics/)
+- jakość dalej nie starysfakconyująca, empirycznie testując, da się otrzymać dźwięk w miare przypominająciy
+a, ale przydałoby się wyrobić jakąś metodykę.
+- trzeba też będzie pomyśleć nad lepszymi boundry condtions
+- najlepszy efekt otzymałem sztucznie manipulując amplitudą źródła (zmieniając ją cyklicznie w okresie ~1/1000)
+     co w rezultacie podbiło formanty 
 
 
-ros:
-- funkcja się rozjeżdża z czasem
 
 ### do zrobienia ogólnie:
 
@@ -68,11 +70,23 @@ ros:
 
 -  [X] napisać podstawowe kl i wydobyć z niego dźwięk
 -  [X] napisać source(lepszy iż sin)
--  [ ] prównać obecna implementacje z bilbano
--  [ ] uzależnić fs od długości traktu
+-  [X] uzależnić fs od długości traktu
 
+### dalej do zrobieniea:
+- [ ] add jitter
+- [X] add boundry condition (lip radiation)
+- [ ] add LF
+- [ ] add jitter
+- [ ] zaimplementować model parametryczny brickholza(6 paramtrów) 
+- [ ] 
 
 #### Najważniejsze źródła:
+
+model sterowania geometrią traktu:
+
+
+
+
 
 
 Teoria syntezy:
