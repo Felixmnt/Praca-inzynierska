@@ -26,6 +26,9 @@ s = [
 
 
 
+
+
+
 def make_are_func(a):
 
 

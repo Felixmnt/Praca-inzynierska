@@ -1,18 +1,49 @@
 
 
 ### Założenia programu:
+
+
+
+
+
 #### (minimalne)
-- implmenetacja stabilnego algorytmu fdtd dla symulacji fal oraz jego walidacja
-- w wstępnej wersji „ładowanie” gotowych funkcji przekroju dla poszcególnych głosek
+
+- modularność: model geometrii, symulacji i źródła powinny być wymienne w zależności od potrzeb bez wpływu na pozostałe elementy
 - możliwość wizualizaji funkcji transferu oraz spektografów
-- podstawowe ui(command line prawdopodbnie)
+- podstawowe ui
 - implemntacja modelu głośni LF albo Rosenberga (początkowe testy na impulsach spektrum częstotliwości)
+- implementacja modelu parametrycznego Birkholz'a
+- rekonstrukcja wyżyszch formantów za pomocą wybranych metod
+- implmenentacja podstawowaego solvera falowego KL
+
+
+#### Podstawowe parametry kontroli modelu:
+
+##### Trakt:
+
+- 6 parametrów kotrolujących kształt traktu,
+
+##### Źródło:
+
+(W przypadku wyboru żródła Rosenberga)
+- 1 parametr kontrolujący % okresu pulsu sygnału źródłowego odpowiadającego otwarciu głośni
+- 1 parametr kontrolujący szybkość przejścia między otwartą a zamkniętą głośnią
+- 1 parametr odpowiadający amplitudzie
+
+
+##### Dalsze przetwarzanie:
+
+- możliwie zostaną dodane parametry kontrolujące stopień i/lub sposób sygnału po przejściu przez trakt 
+
+
+
+
 
 #### (docelowe)
 - możliwość syntezy fryktyw(turbulence injection)
 - proste przejścia między głoskami
-- prosta maniuplacja cecham głosu mówcy (na podstawie modelu storyego)
-
+- prosta maniuplacja cecham głosu mówcy 
+- implementacja ulepszonych wersji KL i/lub FDTD 1D
 
 
 ### architektura plików
@@ -24,38 +55,30 @@
 
 ### kowencja nazywania plików
 
-- F0_litera_srcfuncpulsefreq_noise/nothing.png/wav
+- litera_srcfuncpulsefreq_noise/nothing.png/wav
 
-np. dla sz o częstotliwości podstawowej 100hz do którego użyto źródła 
+np. dla sz do którego użyto źródła 
 Rosenberga o pulsacji 200hz oraz dodano szum bedzie:
 
-- 100hz_sz_ros200hz_noise.png
+- sz_ros200hz_noise.png
 
 
 
-### Obecny stan(20.10.26):
+### Obecny stan(24.10.26):
 
-- naprawiono source rosenberga
-- zaimplementowano skale melową
-- narazie testowałem na open/closed ratio 50:50 później poeksperymentuje z innymi proporcjami
-- parametry też narazie są arbitralne
-
+- nadano programowi podstaowową sturkturę
+- usunięto niepotrzebne pliki
 
 
 
 
 #### Obecne problemy:
 
-- problem ze stabilnością obecneje testowej implmentacji fdtd 1D
-- sposoby walidacji poprawnego działania fdtd (poza porównaniem do rozwiązań analitycznych dla prostych układów)
-- translacja funckji przekroju na siatkę fdtd(doczytać jak to robią w )
 
 kl:
 - jakość dalej nie starysfakconyująca, empirycznie testując, da się otrzymać dźwięk w miare przypominająciy
 a, ale przydałoby się wyrobić jakąś metodykę.
 - trzeba też będzie pomyśleć nad lepszymi boundry condtions
-- najlepszy efekt otzymałem sztucznie manipulując amplitudą źródła (zmieniając ją cyklicznie w okresie ~1/1000)
-     co w rezultacie podbiło formanty 
 
 
 
@@ -72,27 +95,30 @@ a, ale przydałoby się wyrobić jakąś metodykę.
 -  [X] napisać source(lepszy iż sin)
 -  [X] uzależnić fs od długości traktu
 
-### dalej do zrobieniea:
-- [ ] add jitter
+### Plan tydzień 19.10.26-26.10.26
 - [X] add boundry condition (lip radiation)
 - [ ] add LF
 - [ ] add jitter
-- [ ] zaimplementować model parametryczny brickholza(6 paramtrów) 
-- [ ] 
+- [X] zaimplementować model parametryczny brickholza(16/11 paramtrów) 
+- [ ] dodać gui
+- [x] refaktoryzacja
+- [x] uzupełnić źródła i zaktualizować .md pod obecne plany
+- [ ] qol: automatyczne parsowanie nazw plików w zależności od testów
+
+
+- [ ] dodać wyższe formanty
+- [ ] upewnić się że funkcja dyskretyzacująca działa poprawnie
+- [ ] przetestować działanie modelu przy zmianie paramterów
+- [ ] zobaczyć co jest nie tak z ustawianiem x_a
+
+
 
 #### Najważniejsze źródła:
 
-model sterowania geometrią traktu:
 
 
-
-
-
-
-Teoria syntezy:
-
-
-
+Model sterowania geometrią traktu:
+[ Construction and Evaluation of a Parametric One-Dimensional Vocal Tract Model Simon Stone, Member, IEEE, Michael Marxen, and Peter Birkholz, Member, IEEE ](https://www.researchgate.net/publication/324492892_Construction_and_Evaluation_of_a_Parametric_One-Dimensional_Vocal_Tract_Model)
 
 
 Książka/Kurs efektywnej implmentacji FDTD (napisana z myślą o symulacjach elektro-megnetycznych ale niektóre rozdziały są uniwersalne, a jeden jest nawet w całości poświęcony symulacjom akustycznym)
