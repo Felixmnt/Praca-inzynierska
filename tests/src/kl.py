@@ -30,13 +30,19 @@ class simulation_engine:
 
 
     def __init__(self,trakt,sim_time):
-        self.trakt_sim=trakt
-        self.section_num=trakt.sections_num
         
-        print("simmkdsak",self.section_num)
+        self.trakt_sim=trakt
+        
+        self.section_num=trakt.sections_num
+        self.ref_coefs=np.zeros(self.section_num-1)#np.zeros(len(self.curr_area_func)-1)
+        #self.ref_coefs=np.zeros(len(self.curr_area_func)-1)
+        
+        #print("simmkdsak",self.section_num)
         self.sim_time=sim_time
         self.steps=int(self.trakt_sim.fs)*sim_time
-        self.out_sig=np.zeros(self.steps)
+        #self.out_sig=np.zeros(self.steps)
+
+
         self.Pf=np.zeros(self.section_num)
         self.Pb=np.zeros(self.section_num)
         self.Pft=np.zeros(self.section_num)
@@ -46,19 +52,54 @@ class simulation_engine:
         self.out_sig=np.zeros(self.steps)
 
 
-    #IN: glottal_source(update in real time)
+
+
+    def reset_P(self):
+        self.Pf.fill(0.)
+        self.Pb.fill(0.)
+        self.Pf.fill(0.)
+        self.Pb.fill(0.)
+    
+
+    def print_P(self):
+       print("Plen:",len( self.Pf))
+       print(len(self.Pb))
+       print(len(self.Pft))
+       print(len(self.Pbt))
+       print("ref_len:",len( self.ref_coefs))
+       print("Pf:", self.Pf)
+       print("ref:",self.ref_coefs)
+
+    def get_ref_coefs(self):
+        area_func_imp=np.zeros(len(self.trakt_sim.curr_area_func),dtype=np.double)
+        #added small num to prevent /0
+        curr_area_func_np=np.array(self.trakt_sim.curr_area_func)+0.0000000001
+        # Z=(rho*c)/A
+        area_func_imp[:]=(tr.sound_speed*tr.air_dens)/curr_area_func_np[:]
+        #self.ref_coefs=np.zeros(len(self.trakt_sim.curr_area_func)-1)
+
+
+        #initialize reflections coef for all interfernces of sections using formula:
+        #r=(Z(n+1)-Z(n))/(Z(n+1)+(n))
+        #where Z: impedance
+        self.ref_coefs[:]=(area_func_imp[1:]-area_func_imp[:-1])/(area_func_imp[1:]+area_func_imp[:-1])
+    
+
+
+
+
+    #IN: glottal_source, curr_area_func
     #OUT: raw_tract_signal
     def KL_solver(self,src,i):
 
-
-        self.Pft[0]=self.Pb[0]*0.85+src
+        self.Pft[0]=self.Pb[0]*0.97+src
         
-        print("dafA",len(self.trakt_sim.ref_coefs))
-        print("pff",len(self.Pf))
+        #print("dafA",len(self.trakt_sim.ref_coefs))
+        #print("pff",len(self.Pf))
         
 
-        self.Pft[1:]=self.Pf[:-1]*(1+self.trakt_sim.ref_coefs[:])-self.Pb[1:]*self.trakt_sim.ref_coefs[:]#update foward waves
-        self.Pbt[:-1]=self.trakt_sim.ref_coefs[:]*self.Pf[:-1]+(1-self.trakt_sim.ref_coefs[:])*self.Pb[1:]
+        self.Pft[1:]=self.Pf[:-1]*(1+self.ref_coefs[:])-self.Pb[1:]*self.ref_coefs[:]#update foward waves
+        self.Pbt[:-1]=self.ref_coefs[:]*self.Pf[:-1]+(1-self.ref_coefs[:])*self.Pb[1:]
         
         #lip reflection of foward wave
         self.Pbt[-1] =self.Pf[-1]*-0.75
@@ -69,8 +110,8 @@ class simulation_engine:
 
 
         #damiping
-        self.Pf=self.Pft.copy()*0.999
-        self.Pb=self.Pbt.copy()*0.999
+        self.Pf=self.Pft.copy()*0.909
+        self.Pb=self.Pbt.copy()*0.969
 
         self.out_sig[i]=self.Pf[-1]#+self.Pb[-1]
 

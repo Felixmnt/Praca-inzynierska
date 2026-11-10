@@ -11,7 +11,7 @@
 - modularność: model geometrii, symulacji i źródła powinny być wymienne w zależności od potrzeb bez wpływu na pozostałe elementy
 - możliwość wizualizaji funkcji transferu oraz spektografów
 - podstawowe ui
-- implemntacja modelu głośni LF albo Rosenberga (początkowe testy na impulsach spektrum częstotliwości)
+- implemntacja modelu głośni LF albo Rosenberga
 - implementacja modelu parametrycznego Birkholz'a
 - rekonstrukcja wyżyszch formantów za pomocą wybranych metod
 - implmenentacja podstawowaego solvera falowego KL
@@ -21,7 +21,7 @@
 
 ##### Trakt:
 
-- 6 parametrów kotrolujących kształt traktu,
+- 16 lub 11 parametrów kotrolujących kształt traktu (zależne od trybu)
 
 ##### Źródło:
 
@@ -76,10 +76,6 @@ Rosenberga o pulsacji 200hz oraz dodano szum bedzie:
 
 
 kl:
-- jakość dalej nie starysfakconyująca, empirycznie testując, da się otrzymać dźwięk w miare przypominająciy
-a, ale przydałoby się wyrobić jakąś metodykę.
-- trzeba też będzie pomyśleć nad lepszymi boundry condtions
-
 
 
 ### do zrobienia ogólnie:
@@ -96,9 +92,11 @@ a, ale przydałoby się wyrobić jakąś metodykę.
 -  [X] uzależnić fs od długości traktu
 
 ### Plan tydzień 19.10.26-26.10.26
-- [X] add boundry condition (lip radiation)
+
+src:
 - [ ] add LF
 - [ ] add jitter
+
 - [X] zaimplementować model parametryczny brickholza(16/11 paramtrów) 
 - [ ] dodać gui
 - [x] refaktoryzacja
@@ -106,10 +104,16 @@ a, ale przydałoby się wyrobić jakąś metodykę.
 - [ ] qol: automatyczne parsowanie nazw plików w zależności od testów
 
 
-- [ ] dodać wyższe formanty
+- [ ] Najważniejsze: rozbudować model o uwzględnienie tłumienia
+- [ ] dodać ulepszoną wersję modelu kl
+- [ ] dodać funkcje mapującą model na litery
 - [ ] upewnić się że funkcja dyskretyzacująca działa poprawnie
-- [ ] przetestować działanie modelu przy zmianie paramterów
+- [x] przetestować działanie modelu przy zmianie paramterów
+    - [ ] zaadresować rpoblem ze zmianą freq przy zamianie długości/ilości tub
+
+errs:
 - [ ] zobaczyć co jest nie tak z ustawianiem x_a
+- [ ] obsłużyć A(x)=0 
 
 
 

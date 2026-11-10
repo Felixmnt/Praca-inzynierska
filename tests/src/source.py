@@ -26,7 +26,7 @@ class source_sig:
         To=self.Period0*fs*self.Open_time#time of period when glottis is open
         Too=To*self.Transition_time
         Tc=To*(1-self.Transition_time)#time of period when glottis is closing 
-        
+
         if(tp<=Too):
             out=0.5*self.Amp*(1-np.cos(np.pi*tp/Too))
         elif(tp<=To):
