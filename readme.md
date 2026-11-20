@@ -8,13 +8,23 @@
 
 #### (minimalne)
 
-- modularność: model geometrii, symulacji i źródła powinny być wymienne w zależności od potrzeb bez wpływu na pozostałe elementy
-- możliwość wizualizaji funkcji transferu oraz spektografów
-- podstawowe ui
-- implemntacja modelu głośni LF albo Rosenberga
-- implementacja modelu parametrycznego Birkholz'a
-- rekonstrukcja wyżyszch formantów za pomocą wybranych metod
-- implmenentacja podstawowaego solvera falowego KL
+[ ] modularność: model geometrii, symulacji i źródła powinny być wymienne w zależności od potrzeb bez wpływu na pozostałe elementy
+[ ] możliwość wizualizaji funkcji transferu oraz spektografów
+[ ] konfigurowanie i wczytywanie eksperymentów za pomocą pliku json
+[x] implemntacja modelu głośni LF albo Rosenberga
+[x] implementacja modelu parametrycznego Birkholz'a
+[ ] znajdowanie funkcji przekroju na podstawie formantów
+[ ] odczytywanie formantów z spektogramu
+[ ] eksperymenty: przejścia między głoskami, porównanie z syntezą formantową
+[x] implmenentacja podstawowaego solvera falowego KL
+
+
+#### (docelowe)
+[ ] dokładniejsze modelowanie strat energii
+[ ] możliwość syntezy fryktyw(turbulence injection)
+[ ] prosta maniuplacja cecham głosu mówcy 
+[ ] implementacja ulepszonych wersji KL
+[ ] wykrywanie f0 oraz formantów z nagrania i modelowanie traktu na ich podstawie?
 
 
 #### Podstawowe parametry kontroli modelu:
@@ -22,6 +32,10 @@
 ##### Trakt:
 
 - 16 lub 11 parametrów kotrolujących kształt traktu (zależne od trybu)
+    - 3 określające punkt x
+    - 4 określające A(x)
+    - 4 określające stromość przejsćia funkcji między A(x) i A(x-1) 
+
 
 ##### Źródło:
 
@@ -38,12 +52,6 @@
 
 
 
-
-#### (docelowe)
-- możliwość syntezy fryktyw(turbulence injection)
-- proste przejścia między głoskami
-- prosta maniuplacja cecham głosu mówcy 
-- implementacja ulepszonych wersji KL i/lub FDTD 1D
 
 
 ### architektura plików
@@ -64,15 +72,17 @@ Rosenberga o pulsacji 200hz oraz dodano szum bedzie:
 
 
 
-### Obecny stan(24.10.26):
+### Obecny stan(14.11.26):
 
-- nadano programowi podstaowową sturkturę
-- usunięto niepotrzebne pliki
-
+- trwa implementacja sterowania za pomocą plików .json
+-
 
 
 
 #### Obecne problemy:
+
+
+- metoda przejścia między głoskami
 
 
 kl:
@@ -80,40 +90,69 @@ kl:
 
 ### do zrobienia ogólnie:
 
--  [ ] zacząć pisać wprowadzenie:
-    - [ ] zdefiniować problem
-    - [ ] opisać
--  [ ] skończyć implementacje testową FDTD w jednym wymiarze
-
-### Plan tydzień 12.10.26-18.10.26
 
 -  [X] napisać podstawowe kl i wydobyć z niego dźwięk
--  [X] napisać source(lepszy iż sin)
+-  [X] napisać source
 -  [X] uzależnić fs od długości traktu
 
-### Plan tydzień 19.10.26-26.10.26
 
 src:
 - [ ] add LF
 - [ ] add jitter
 
+rowzinięcie slovera kl:
+- [ ] rozbudować o uwzględnienie tłumienia
+- [ ] ze zmianą freq przy zamianie długości/ilości tub
+- [ ] dodać obsługę szumów 
+
+rozinięcie sterowania traktem:
+- [ ] dodać funkcje mapującą model na gotowe funkcje przekroju 
+- [ ] dodać funkcje mapującą model na formanty 
+- [x] przetestować działanie modelu przy zmianie paramterów
+- [ ] dodać przejścia mięzy literami
+
+część testowa/badawcza:
+- [ ] dodać funckję wyznaczjącą formanty z spektogramów 
+- [ ] opracować sposób aproksymacji przejść między kolejnymi literami-> zdarzenia akustyczne?
+- [ ] przetestować mapowanie formantów najpierw na typowym a
+
+
+other:
 - [X] zaimplementować model parametryczny brickholza(16/11 paramtrów) 
-- [ ] dodać gui
+- [ ] dodać możliwość ustawiania scenariuszy za pomocą jsona
 - [x] refaktoryzacja
 - [x] uzupełnić źródła i zaktualizować .md pod obecne plany
 - [ ] qol: automatyczne parsowanie nazw plików w zależności od testów
-
-
-- [ ] Najważniejsze: rozbudować model o uwzględnienie tłumienia
-- [ ] dodać ulepszoną wersję modelu kl
-- [ ] dodać funkcje mapującą model na litery
 - [ ] upewnić się że funkcja dyskretyzacująca działa poprawnie
-- [x] przetestować działanie modelu przy zmianie paramterów
-    - [ ] zaadresować rpoblem ze zmianą freq przy zamianie długości/ilości tub
+
+
+tekst:
+- [x] rozpisać rozdziały
+
+- [ ] ch1-Teroia artykulacyjnej syntezy mowy:
+    - [ ]  linearyzacja równań eulera 
+    - [ ] 
+
+
+- [ ] ch2-Model Kellyego-Lochbauma, jego ograniczenia oraz rozwinięcia:
+    - [ ] częstotliwość
+ 
+- [ ] ch3:Architektura oraz sterowanie systemem:
+    - [ ] omówienie klas oraz "interfejsu"
+    - [ ] źródło pobudzenia
+    - [ ] Sterowanie geometrią (tu może również o interpolacji)
+
+
+- [ ] ch4- eksperymenty:
+    - [ ] porównanie przejść między literami za pomocą syntezy formantowej oraz kl
+    laplace
+
+
+
 
 errs:
 - [ ] zobaczyć co jest nie tak z ustawianiem x_a
-- [ ] obsłużyć A(x)=0 
+- [x] obsłużyć A(x)=0 
 
 
 

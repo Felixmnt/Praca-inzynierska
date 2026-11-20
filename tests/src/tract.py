@@ -1,10 +1,13 @@
 import numpy as np
 import area_stuff as ar
+
 air_dens=0.001204#g/cm3
 sound_speed=35300#cm/s
 
 #move to sim vv
 noise=0#not sure if itll stay as parameter,chcek if we use noise currently
+
+
 
 class Tract:
 
@@ -16,14 +19,12 @@ class Tract:
    # params_x[ ]
    # params_x[ ]
 
-    def __init__(self):
+    def __init__(self,tr_len,sec_num):
        
-
-
-        self.sections_num=44#contrallable by user, only overwritten by set_letter
+        self.sections_num=sec_num#contrallable by user, only overwritten by set_letter
         self.curr_area_func=np.zeros(self.sections_num)#area function which is currently used in sim
         #len(curr_area_func)
-        self.tract_len=10#cm
+        self.tract_len=tr_len#cm
         self.fs=(sound_speed*self.sections_num)/(2*self.tract_len)
         
 
@@ -38,10 +39,8 @@ class Tract:
         #(Hardcoded) długość przewodu krtaniowego= 2cm wysokość~ 1.5125 cm2 
         self.params_x[0]=2#cm
         self.params_A[0]=1.5125#cm
-        
         #(Hardcoded) x_p zależny o od x_lar (d x_p/x_lar=1)
         self.params_x[1]=3.0948#cm
-        
         #ostani parametr x==długość traktu
         self.params_x[5]=self.tract_len
 
@@ -53,8 +52,16 @@ class Tract:
         #initalize hardcoded parameters
         self.analytical_area[0:self.params_x[0]*100]=self.params_A[0]
         self.analytical_area[int(self.params_x[4]*100):int(self.params_x[5]*100)]=self.params_A[5]
-        
-        
+       
+
+
+
+        #====== movement/interpolation parameters========
+        self.intp_dec=1/1#step
+        self.arr: np.ndarray = np.empty(0, dtype=np.float64)
+        self.path_to_next_state_A=np.empty(6,dtype=object)
+        self.path_to_next_state_x=np.empty(6,dtype=object)
+        self.path_to_next_state_n=np.empty(4,dtype=object)
 
 
 
@@ -66,7 +73,7 @@ class Tract:
         
         self.calc_tract()
 
-        self.get_fs()
+        #self.get_fs()
 
 #vvvvv maybe should be part of kl sim class instead
     
@@ -94,16 +101,16 @@ class Tract:
         
         for i in range(0,self.sections_num-1):
             self.curr_area_func[i]=np.mean(self.analytical_area[i*len_of_sec:(i+1)*len_of_sec])
-
+        self.curr_area_func[-1]=self.analytical_area[-1]
         #print(self.curr_area_func)
         #self.params_x[]
     
     #based on current track len, and amount of sections maps positions of control paramters to according sections
     
+    step=0.1
     def calc_tract(self):
-        step=0.01
         stepp=100
-        self.analytical_area=np.arange(0,self.tract_len,step)#in cm e-3 precision
+        self.analytical_area=np.arange(0,self.tract_len,self.step)#in cm e-3 precision
         #could cut out first and last section
 
         
@@ -143,13 +150,12 @@ class Tract:
         #   cinn=np.pi*(((self.params_x[1]-x[i])/(self.params_x[1]-self.params_x[0]))**self.params_n[0])
         #   cc=np.cos(cinn)
 
-        #   Area[i]=aa*cc
                 
 
         eps=0.00000001
 
         for i in range(0,self.analytical_area.shape[0]):
-            icm=i*step#i in cm
+            icm=i*self.step#i in cm
             #a1[i-int(self.params_x[0]*1000)] 
                 #x_lar: x_p
             if(icm<self.params_x[0]):
@@ -175,6 +181,29 @@ class Tract:
         self.discretize()
 
         return self.analytical_area
+
+
+
+    #IN: 4 2-element arrays corrseponding to A[x], time between letters
+    #OUT:
+
+    def get_path_to_next_state(self,x_next,A_next,n_next,t_between_st):
+        steps=int(t_between_st*int(self.fs*self.intp_dec))
+        #self.params_A[4]
+        
+        #print("sps",steps)
+
+        for i in range(6):
+            self.path_to_next_state_x[i]=np.linspace(self.params_x[i],x_next[i],steps)
+            self.path_to_next_state_A[i]=np.linspace(self.params_A[i],A_next[i],steps)
+            if i < 4:
+                self.path_to_next_state_n[i]=np.linspace(self.params_n[i],n_next[i],steps)
+                #print(self.path_to_next_state_n[i])
+
+        #here potentially more avanced changes
+        return steps
+        #print(self.path_to_next_state)
+
 
 
 

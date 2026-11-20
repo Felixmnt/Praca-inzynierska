@@ -55,10 +55,10 @@ class simulation_engine:
 
 
     def reset_P(self):
-        self.Pf.fill(0.)
-        self.Pb.fill(0.)
-        self.Pf.fill(0.)
-        self.Pb.fill(0.)
+        self.Pf.fill(1100.)
+        self.Pb.fill(1100.)
+        self.Pf.fill(1100.)
+        self.Pb.fill(1100.)
     
 
     def print_P(self):
@@ -83,7 +83,8 @@ class simulation_engine:
         #r=(Z(n+1)-Z(n))/(Z(n+1)+(n))
         #where Z: impedance
         self.ref_coefs[:]=(area_func_imp[1:]-area_func_imp[:-1])/(area_func_imp[1:]+area_func_imp[:-1])
-    
+
+
 
 
 
@@ -110,12 +111,12 @@ class simulation_engine:
 
 
         #damiping
-        self.Pf=self.Pft.copy()*0.909
+        self.Pf=self.Pft.copy()*0.999
         self.Pb=self.Pbt.copy()*0.969
 
         self.out_sig[i]=self.Pf[-1]#+self.Pb[-1]
 
-
+        return self.Pf[-1]
 
 
 

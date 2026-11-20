@@ -7,17 +7,26 @@ import random
 ### Tu będą wszelkie parametry dodtyczące glottal signal, oraz same funkcje generujące source
 
 
-Open_rat=0.1# for rosenberg ratio pomiędzy fazą owarcia i fazą zamknięcia
-asym_ratio=0.05  #
+#Open_rat=0.1# for rosenberg ratio pomiędzy fazą owarcia i fazą zamknięcia
+#asym_ratio=0.05  #
 #think whats going to change with time and needs to in func
 
-class source_sig:
-    Amp=1#amplitude of gloattl signal
-    Period0=1/100#  [s] okres pulsu
-    Open_time=0.3#part of pulse period when glottis is open
-    Transition_time=0.1#part of pulse period when glottis opens/closes
+#Amp=1#amplitude of gloattl signal
+#Period0=1/200#  [s] okres pulsu
+#Open_time=0.3#part of pulse period when glottis is open
+#Transition_time=0.4#part of pulse period when glottis opens/closes
 
-    def __init__(self,model):
+class source_sig:
+
+    def __init__(self,model,amp,per0,O_tim,T_tim):
+
+        self.Amp=amp#amplitude of gloattl signal
+        self.Period0=per0#  [s] okres pulsu
+        self.Open_time=O_tim#part of pulse period when glottis is open
+        self.Transition_time=T_tim#part of pulse period when glottis opens/closes
+
+
+
         self.model=model#set lf/ros
 
     
@@ -37,7 +46,7 @@ class source_sig:
         return out
     
     
-
+asym_ratio=0
 def Ros_src(t,T0,Open_rat,fs,A):
     
     tp=t%(T0*fs)

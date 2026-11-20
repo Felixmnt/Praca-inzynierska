@@ -15,62 +15,82 @@
 % 	author: Joanna Kolodziejczyk (jkolodziejczyk@zut.edu.pl)
 %----------------------------------------------------------------------------------------
 
-\chapter{Analiza porównawcza}
+\chapter{Teoria Artykulacyjnej syntezy mowy}
 \label{rozdzial1}
 
-
-\section{Modele traktu głosowego}
-\index{Autorzy stylu}
-
-
-\subsection{story}
-
-
-
-\subsection{Fant}
+W tym rozdziale zostaną omówione pojęcia z zakresu fizyki oraz
+przetwarzania sygnałów które pozwolą na zrozumienie działania oraz ideii 
+arytuklacyjnej syntezy mowy. Na począktu rozparzona zostanie linearyzacja 
+równań mechniki płynów oraz idące za tym konsekwencje. Po krótce przedsawone zostaną wielkości
+akustyczne
+Następnie omówione zostaną rezonanse w tubie, równanie 
+oraz wpływ szerorkości przekroju na częstotliwości rezonanasowe.
+W końcu przedstawiony zostenie model źródło-filtr oraz jego interpretacja w jako filtr iir+lpc.
 
 
-\section{Metody symulacji zachowania fal}
+\section{Anatomia traktu głoswoego}
 
-
-
-\subsection{Kelly-Lochbaum/digital waveguide model}
+Tu może jeszcze po krótce omówić anatomię traktu
 
 
 
-% najwazniejsze punkty do przekazania:
-%  1.wzorowane na analitycznym rzowiązaniu d alamberta wave eq 1D, uprszczona fizyka
-%  2.wymyślone by ograniczyć wymagania obliczeniowae (we wstepie pewnie krotko o historii mowy ten punkt jako nawiązanie do tego)
-%  4.ppozwala na czas rzeczywisty-nieskie wymagania obliczeniowe
-%  5.nie radzi sobie z wyższymi częstotliowściami- króetko napisać dlaczego, (tylko proste fale)
-%  6.podstawowe dziłanie-> area func, powiązanie impedancji ak z szerokością ścian kolejne tuby zachowują sie jak filtry
+\section{Linearyzacja równań }%cel: zobrazować ograniczenia systemu(brak turbulencji i strat energii)
+
+Dźwięk a co za tym idzie ludzka mowa z fizycznego punktu widzenia jest
+zmianą ciśnienia w ośrodku(najczęściej powietrza).  
+
+Zachowanie momentum
+$$-\frac{\partial p}{\partial x}= \frac{\rho}{A} \frac{\partial u}{\partial t}$$
 
 
+Zachowanie masy
+
+$$-\frac{\partial p}{\partial x}= \frac{\rho}{A} \frac{\partial u}{\partial t}$$
 
 
-
-
-\subsection{FDTD}
-
-
-
-% najwazniejsze punkty do przekazania:(tu krócej chyba bo w architekturze modelu będzie szerzej opisany)
-%  1. bardziej nowowczesne podejście(wiele arytukłów  modeli z lat ~2015+ bazuje na tej metodzie)
-%  2. bardziej wierny fizyce, zepośrednia symulacja ciśnenia i prędkości, metoda numeryczna
-%  3. kilaka wariantów 2D,2.5D,3D wszystkie bardziej wymagająco obliczeniowo
-%  4. adresuje problem wyższych częstotliwości, lepsza jakość generalnie
-%
+\subsection{Jednowymiarowe równanie falowe}% 
 
 
 
 
-
-%może jakieś porównanie wyników dostępnych implementacji korzystających z powyzszyc metod
-
+%acoustcis book cite f>>a property
 
 
 
-%glottis : how, which, 
+\subsection{Trakt jako tuba otwarta z jednaj strony oraz Równanie Webstera}%powiązanie szerokość przekroju z impednacją oraz rezonowanymi freq
+
+
+
+
+$$Z=/frac{p}{u} $$
+
+for tube:
+
+$$Z=/frac{/rho c}{A} $$
+
+
+akustyczna impedancja
+
+
+
+
+
+\subsection{model źródło-filtr}
+
+
+
+
+\section{synteza liter i formanty}
+
+%wytłumaczyć f0,f1.. od czego zależne na podstawie powyższej teroii
+formanty oraz złożenie z głosek!
+
+
+
+
+\subsection{Trakt w postaci filtru}%all pole latter filter
+
+
 
 
 

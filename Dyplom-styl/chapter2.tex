@@ -1,83 +1,55 @@
+\chapter{Model kellyego-Lochbauma, jego ograniczenia oraz rozwinięcia}
+%lub all pole filter here
+
+
+\section{Omówienie algorytmu Kellyego-Lochbauma}
 
 
 
-\chapter{Teroia artykulacyjnej syntezy mowy}
-\label{rozdzial2}
+% Na podstawie własności o zmianie rezno wraz ze zmianą
+ Trakt jest modelowany jako n tub o szerokości pola A[n]. Funkcja 
+ szerkości względem trakt
 
 
 
+ \subsection{wyprowadzenie scattering eq}%from continuity cond
+
+
+normalized
 
 
 
+\subsection{fs}
 
-
-
-
-
-
-%sturcture:
-%tubes resonance -> linaerization of fluid dynamics equation-> webster equation/different areas -> area functions-> source-filter model
-%-> omówienie po krótce kilku podejść do 
-
-
-%fluid mechanics euler/continuty equations -> linerazation -> 1D wave equation 
-%-> webster horn / tube resnoance -> area functions -> source/filter model : kelly lochbaum, fdtd, digital waveguide. 
-%
-%
-
-Dźwięk mozna zdefiniować jako zmianę ciśnienia w danym medium, w przypadku syntezy mowy medium jest powietrze.
-Ponieważ
-wychodzimy najpierw z prwa żądzących mechaniką płynów. 
-
-Podstawowe prawa mechaniki płnów dla przepływu w tubie są następujące:
-
-
-napisać tu euler i con
-
-
-
-popreze proces linearyzacji możemy
+Jednym z ograniczeń modelu jest fakt że długłgość poszeczególnych tub jest stała, a więc długość
+samego traktu jest równa $l_{traktu}=n*l_{tuby}$ gdzie n to ilość tub. 
 
 
 
 
-
-poniewarz 
-
+\subsection{}
 
 
 
 
+\section{Modelowanie strat energii}
+
+Podstawowy algortym kellyego-lochbauma zakłada że odbicia na ściankach są 
+t.j impedancja Z nie ma części rzeczywistej. W rezultacie systezowane głoski mają 
+metaliczny dźwięk a, fromanty na spektrogramie są "ostre"
+
+Podczas pracy przetestowano kilka podjeść modelowania strat energii o różnym 
+stopniu złożenie.
 
 
-przed omówieniem fizyki traktu głosowego warto przyjrzeć się prostrzym przypadkom
 
-
-tu omówić tube resonance
+\subsection{lip radiation}
 
 
 
 
 
-Pomijając zawaansowane trój-wymiarowe modele odwzorywujące dokładnie geometrię traktktu głosowego, 
-syntezatory artykulacyjne bazują na pewnych uproszczeniach. Aby lepiej zorzumieć na jakiej zasadzie i dlaczego 
- działają warto przeanalizować prostrze przypadki.
-
-Ludzki aparat mowy można sprwadzić do modelu źródła(badź źródeł) oraz filtra w postaci traktu głosowego.
-
-
-
-% najważniejsze:
-% uproszczenie fizyki z mechaniki płyów do fal akustycznych
-% rezonans poszczególnych przekrojów dla różnych częstotliwości
-% source- filter model
-% wyprowadzenie wave eq 1D dla 
-
-
-\section{Funkcja prekroju}
-
-
-
+\subsection{straty lepkościowe}
 
 
 
