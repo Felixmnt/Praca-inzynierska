@@ -10,13 +10,14 @@ script_dir= os.path.dirname(os.path.abspath(__file__))
 rec_path = os.path.join(script_dir, "..", "..", "sound", "recordings")
 syt_path = os.path.join(script_dir, "..", "..", "sound")
 
-file='/best_a_so_far.wav'#'/a_high.wav'
+file='/alelong.wav'#'/a_high.wav'
+
 
 
 rec_path = os.path.normpath(rec_path)
 syt_path = os.path.normpath(syt_path)
 
-path=syt_path
+path=rec_path
 
 def read_wav(file,MS):
 

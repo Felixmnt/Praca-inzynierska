@@ -1,13 +1,16 @@
 {
 
-  "type":"letters",
-
-  {
+  
+  1:{
   "letter":"a",
-  "transition_time":0.6,
-  }
-  {
+  "duration_time":1,
+  "transition_time":0.6
+  },
 
+  2:{
+  "letter":"e",
+  "duration_time":2,
+  "transition_time":1.6
   }
 
 

@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
 import numpy as np
 import librosa as li
 
@@ -18,14 +19,17 @@ def plot_sig_and_mel(sig,src,fs):
     plt.figure(figsize=(8, 10), layout='constrained')
     plt.subplot(2,1,1)
     plt.title(f"fs:{fs}Hz") 
+    
+    plt.grid()
     li.display.specshow(amp_dB, sr=fs, hop_length=256, x_axis='time', y_axis='mel', cmap='inferno')
     
+    plt.gca().xaxis.set_major_locator(ticker.MultipleLocator(2.0))
+
     plt.subplot(2,1,2)
     li.display.specshow(amp_dBb, sr=fs, hop_length=256, x_axis='time', y_axis='mel', cmap='inferno')
     #plt.plot(sig)
 
 
-    plt.grid()
     plt.show()
 
 

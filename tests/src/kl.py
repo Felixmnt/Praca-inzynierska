@@ -87,7 +87,7 @@ class simulation_engine:
 
 
 
-
+    prev_lip=0.
 
     #IN: glottal_source, curr_area_func
     #OUT: raw_tract_signal
@@ -99,8 +99,8 @@ class simulation_engine:
         #print("pff",len(self.Pf))
         
 
-        self.Pft[1:]=self.Pf[:-1]*(1+self.ref_coefs[:])-self.Pb[1:]*self.ref_coefs[:]#update foward waves
-        self.Pbt[:-1]=self.ref_coefs[:]*self.Pf[:-1]+(1-self.ref_coefs[:])*self.Pb[1:]
+        self.Pft[1:]=self.Pf[:-1]*np.sqrt(1-self.ref_coefs[:]**2)-self.Pb[1:]*self.ref_coefs[:]#update foward waves
+        self.Pbt[:-1]=self.ref_coefs[:]*self.Pf[:-1]+np.sqrt(1-self.ref_coefs[:]**2)*self.Pb[1:]
         
         #lip reflection of foward wave
         self.Pbt[-1] =self.Pf[-1]*-0.75
@@ -111,10 +111,10 @@ class simulation_engine:
 
 
         #damiping
-        self.Pf=self.Pft.copy()*0.999
-        self.Pb=self.Pbt.copy()*0.969
-
-        self.out_sig[i]=self.Pf[-1]#+self.Pb[-1]
+        self.Pf=self.Pft.copy()*0.989
+        self.Pb=self.Pbt.copy()*0.989
+        self.out_sig[i]=0.98*(self.Pf[-1]+self.Pb[-1])-self.prev_lip
+        self.prev_lip=self.Pf[-1]+self.Pb[-1]
 
         return self.Pf[-1]
 

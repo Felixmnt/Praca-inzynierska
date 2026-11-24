@@ -1,17 +1,17 @@
 {
   "s":{
-  "Sim_time":12
+  "Sim_time":3
   },
   
   "tr":{
-  "Tract_len":17.5,
-  "num_sec":20
+  "Tract_len":20,
+  "num_sec":44
   },
   
   "glottis":{
   "Amp":1,
-  "F0":150,
-  "O_t":0.3,
+  "F0":90,
+  "O_t":0.33,
   "T_t":0.1
   }
 

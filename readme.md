@@ -82,8 +82,7 @@ Rosenberga o pulsacji 200hz oraz dodano szum bedzie:
 #### Obecne problemy:
 
 
-- metoda przejścia między głoskami
-
+- rozpoznawalność liter dalej może nie być zadowalająca
 
 kl:
 
@@ -97,61 +96,73 @@ kl:
 
 
 src:
-- [ ] add LF
 - [ ] add jitter
 
 rowzinięcie slovera kl:
-- [ ] rozbudować o uwzględnienie tłumienia
-- [ ] ze zmianą freq przy zamianie długości/ilości tub
-- [ ] dodać obsługę szumów 
+- [x] rozbudować o uwzględnienie tłumienia(basic model)
 
 rozinięcie sterowania traktem:
 - [ ] dodać funkcje mapującą model na gotowe funkcje przekroju 
-- [ ] dodać funkcje mapującą model na formanty 
 - [x] przetestować działanie modelu przy zmianie paramterów
 - [ ] dodać przejścia mięzy literami
 
 część testowa/badawcza:
 - [ ] dodać funckję wyznaczjącą formanty z spektogramów 
-- [ ] opracować sposób aproksymacji przejść między kolejnymi literami-> zdarzenia akustyczne?
-- [ ] przetestować mapowanie formantów najpierw na typowym a
-
+- [ ] implementacja przejść między literami
 
 other:
 - [X] zaimplementować model parametryczny brickholza(16/11 paramtrów) 
-- [ ] dodać możliwość ustawiania scenariuszy za pomocą jsona
+- xx] dodać możliwość ustawiania scenariuszy za pomocą jsona
 - [x] refaktoryzacja
 - [x] uzupełnić źródła i zaktualizować .md pod obecne plany
 - [ ] qol: automatyczne parsowanie nazw plików w zależności od testów
 - [ ] upewnić się że funkcja dyskretyzacująca działa poprawnie
 
 
+
+jak będzie czas:
+
+
+
+
 tekst:
 - [x] rozpisać rozdziały
 
 - [ ] ch1-Teroia artykulacyjnej syntezy mowy:
-    - [ ]  linearyzacja równań eulera 
-    - [ ] 
+    - [ ] skład dźwieku- formanty,f0 
+    - [ ] Anatomia traktu głoswoego
+    - [ ] Trakt jako tuba otwarta z jednaj strony oraz Równanie Webstera
+    - [ ] model źródło-filtr
 
 
 - [ ] ch2-Model Kellyego-Lochbauma, jego ograniczenia oraz rozwinięcia:
+    - [ ] Trakt jako filtr iir
+    - [ ] wyprowadzenie scattering eq
+    - [ ] Modelowanie strat energii
     - [ ] częstotliwość
  
 - [ ] ch3:Architektura oraz sterowanie systemem:
     - [ ] omówienie klas oraz "interfejsu"
     - [ ] źródło pobudzenia
-    - [ ] Sterowanie geometrią (tu może również o interpolacji)
+    - [ ] Sterowanie geometrią 
+    - [ ] zczytywanie danych z pliku
+    - [ ] walidacja działania modelu
+    - [ ] analiza poprawności numeycznej
+    - [ ] parametry kontrolne
 
 
 - [ ] ch4- eksperymenty:
-    - [ ] porównanie przejść między literami za pomocą syntezy formantowej oraz kl
-    laplace
+    - [ ] metodyka badań
+        - [ ] analiza spektogramów za pomocą praat 
+        - [ ] synteza formantowa
+    - [ ] synnteza pojedynczych fonemów 
+    - [ ] porównanie przejść między fonemami za pomocą syntezy formantowej oraz kl
+    - [ ] synteza pełnych słów interpolaca llinowa
 
 
 
 
 errs:
-- [ ] zobaczyć co jest nie tak z ustawianiem x_a
 - [x] obsłużyć A(x)=0 
 
 
