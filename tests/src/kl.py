@@ -24,7 +24,6 @@ def butter(signal,fs,cutf,type):
 
 
 
-
 class simulation_engine:
 
 
@@ -50,8 +49,8 @@ class simulation_engine:
 
         #make some buffering system ig
         self.out_sig=np.zeros(self.steps)
-
-
+        self.Pfpr=0#np.zeros(self.section_num)
+        self.Pbpr=0#np.zeros(self.section_num)
 
 
     def reset_P(self):
@@ -88,15 +87,12 @@ class simulation_engine:
 
 
     prev_lip=0.
-
     #IN: glottal_source, curr_area_func
     #OUT: raw_tract_signal
     def KL_solver(self,src,i):
 
         self.Pft[0]=self.Pb[0]*0.97+src
         
-        #print("dafA",len(self.trakt_sim.ref_coefs))
-        #print("pff",len(self.Pf))
         
 
         self.Pft[1:]=self.Pf[:-1]*np.sqrt(1-self.ref_coefs[:]**2)-self.Pb[1:]*self.ref_coefs[:]#update foward waves
@@ -110,10 +106,19 @@ class simulation_engine:
             self.Pft[-14]*=random.random()*0.7   
 
 
+        #x= self.Pft
+        #self.Pft=x-0.1*x*abs(x)
         #damiping
-        self.Pf=self.Pft.copy()*0.989
-        self.Pb=self.Pbt.copy()*0.989
-        self.out_sig[i]=0.98*(self.Pf[-1]+self.Pb[-1])-self.prev_lip
+        self.Pf=self.Pft.copy()*0.999
+        self.Pb=self.Pbt.copy()*0.999
+        a=0.93
+        self.Pf[-1]=(1-a)*self.Pf[-1]+self.Pfpr*a
+        self.Pb[-1]=(1-a)*self.Pb[-1]+self.Pbpr*a
+        
+        self.Pfpr=self.Pf[-1]
+        self.Pbpr=self.Pb[-1]
+
+        self.out_sig[i]=(self.Pf[-1]+self.Pb[-1])-0.79*self.prev_lip
         self.prev_lip=self.Pf[-1]+self.Pb[-1]
 
         return self.Pf[-1]

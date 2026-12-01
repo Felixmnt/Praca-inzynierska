@@ -28,29 +28,95 @@ oraz wpływ szerorkości przekroju na częstotliwości rezonanasowe.
 W końcu przedstawiony zostenie model źródło-filtr oraz jego interpretacja w jako filtr iir+lpc.
 
 
+
+W nieniejszym rozdziale poddana analizie zostanie zarówno anatomiczna struktura oraz działanie,
+symulowanego systemu, 
+fizyczne aspekty, jak i fizyczna interpretacja zjawisk falowych zachodzących . Na postawie
+tych elementów przedstawiony zostanie model źródło-filtr i zostaną omówieone jego aspekt
+
+
+
+Niniejszy rozdział zostanie pośiwęcony analizie fizycznych aspektów modelowania
+traktu głosowego, oraz ich konsekwencji
+W pierwszej kolejności omówiona zostanie po krótce anatomia samego trakt. Następnie 
+z równań wyprowadzony zostanie równanie webstera oraz omówione zostanie jego naczenie dla
+diałania systemu. Na podstawie owych równań przedstawiony zostanie model źródło-filtr.
+Na końcu przedstawione zostaną metody symulacji bazujące na powyższym modelu.
+
+
+
+
 \section{Anatomia traktu głoswoego}
 
-Tu może jeszcze po krótce omówić anatomię traktu
+
+Ponieważ artykulacyjna synteza mowy opiera się na symulacji traktu głosowego,
+zasadnym jest przyjrzenie się konstrukcji oraz działaniu tego narządu.
+
+
+Poniższy rysunek przedstawia przekrój traktu głosowego:
+wyróżnić
 
 
 
 
+tract, teeth, glottis, lips, 
+\section{zachowanie falowe dźwięku}
+
+\subsection{Jednowymiarowe równanie falowe}% 
 %cel: zobrazować ograniczenia systemu(brak turbulencji i strat energii)
 
 Dźwięk a co za tym idzie ludzka mowa z fizycznego punktu widzenia jest
-zmianą ciśnienia w ośrodku(najczęściej powietrza).  
+zmianą ciśnienia w ośrodku(najczęściej powietrza). Aby poddać analizie   
+owe zjawisko należy sięgnać do praw rządzący mechanią płynów. Ponieważ
+możemy zastosować pwne uproszeczenia, w wyniku których wychodzimy z wzorów.
 
-Zachowanie momentum`
+
+W sygnale mowy najważniejsze
+W przypadku symulacji akustycznych przyjmowane sa pewne założenia \cite{}:
+grawitacja ma negliglbe
+fluktuacje ciśnienia są znacznie mniejsze niż ciśnienie atm.
+
+
+
+Na podstawie tych założe otrzymujemy nastepujące wz`roy:
+
+Zachowanie momentum
 $$-\frac{\partial p}{\partial x}= \frac{\rho}{A} \frac{\partial u}{\partial t}$$
 
 
 Zachowanie masy
-
 $$-\frac{\partial p}{\partial x}= \frac{\rho}{A} \frac{\partial u}{\partial t}$$
 
 
-\subsection{Jednowymiarowe równanie falowe}% 
 
+
+
+
+ na tej podstawie możemy wywnioskować
+Jeśli zróżniczkójemy
+
+
+otrzymamy 1d wave qe
+
+którego rozwiązadnie dalmberta jest 
+
+
+$$p(x,t)=p^+(ct+x)+p^-(ct-x) $$
+
+
+
+
+
+zminaa impeancji prowadzi do zmiany ciścienia co przesuwa faze i częstotliwość
+
+
+
+
+
+
+
+ jeśli przeformułujemy to równanie otrzymamy 1d wave. Udowadnia to
+ że ralezja pomiędzy ciśnieniem a volume flow ma charakter falowy. 
 
 
 %acoustcis book cite f>>a property
@@ -61,12 +127,37 @@ $$-\frac{\partial p}{\partial x}= \frac{\rho}{A} \frac{\partial u}{\partial t}$$
 
 
 
+sama tuba
 
-$$Z=/frac{p}{u} $$
+Ponieważ większość ważnych informacji sygnału mowy znajduje się w 8 khz 
+mozna założyc że fale są znacznie mniejsze niż, co z koleij pozwala na 
+przyjecie że w fale w symulacji to plane waves.
+
+
+
+
+
+
+
+
+jesli przeformułujemy równanie [] 
+
+otrzymamy
+
+
+
+
+
+
+
+$$Z=\frac{p}{u} $$
 
 for tube:
 
-$$Z=/frac{/rho c}{A} $$
+$$Z=\frac{\rho c}{A} $$
+
+
+
 
 
 akustyczna impedancja
@@ -80,21 +171,130 @@ $$p_i$$
 
 \subsection{model źródło-filtr}
 
+Na podstawie wcześniej przyjętych założeń można stwierdzić
+że symulowany system jest LTI (linear time-invariant) 
+a więc poisada własciwość przechodniósci i superpozycji.
+
+Przebieg sygnału można wię zapisać jako
+
+$$S(om)*F(om)=H(om)$$
 
 
 
-\section{synteza liter i formanty}
+Biorąc pod uwagę powyższe własności fizycznych wypo
+
+
+
+
+
+\subsection{źródło}
+
+
+Jako źródło oulsacjan
+
+Pulscaja w modelach 1d jest to po prostu funkjca
+
+
+
+
+
+\subsection{funkcja przekroju}
+
+
+
+
+\subsection{formanty}
+
 
 %wytłumaczyć f0,f1.. od czego zależne na podstawie powyższej teroii
 formanty oraz złożenie z głosek!
 
 
+%Ale dlaczego as interesują rezonanse?
+W środowisku naukowy rezonanse te nazywają się formantami i składają się na 
+strukturę sygnału mowy. W syntezie wyróznia się z reguły pierwsze 5 formantów.
+Dwa najniższe, odpowiadają za rozpoznawalność liter, są one wynikiem kształtu funkcji przekroju-
+pierwsza część traktu za F1, druga za F2 \cite{}, kolejne odpowiadają za cechy charakterystyczne mówcy.
 
 
-\subsection{Trakt w postaci filtru}%all pole latter filter
+
+tu przedstawić kilka przykładów
 
 
 
+skladaja sie z nich litery, w sygnale mowy rozróznia sie z reguły pierwsze
+5 fromantów. 
+
+
+\subsection{mowa dźwięczna i bezdźwięczna}
+
+
+
+
+
+
+
+
+
+
+
+
+\section{porównanie z innymi modelami}
+
+
+
+Na podstawie modelu źródło-filtr oparto wiele podejść do syntezy mowy
+
+
+\subsection{Synteza foramntowa}
+
+Najpopularniesza forma klatt:
+
+
+
+
+tu przedstaw diagram klatta
+
+
+
+
+Pełna kontrola na rozmiejscowieniem i szerokosćią formantów
+
+
+
+
+
+
+
+\subsection{FDTD}
+
+
+
+
+\subsection{Kelly-lochbaum model}
+
+
+\subsection{Zestawienie}
+`
+
+
+\begin{table}[ht]
+\centering
+\caption{Tabelka z wynikami eksperymentu 1} 
+\begin{tabular}{l l l l}
+\toprule
+\textbf{} & \textbf{Model Kelly-lochbaum} & \textbf{Synteza Formantowa}& \textbf{FDTD}\\
+\midrule
+trudnośc sterowania/kontrolloa   &Lek 1 & 0.0003262 & 0.562 \\
+Złożoność obliczeniowa &Lek 2 & 0.0015681 & 0.910 \\
+Dokładność/ podłoze fizyczne &Lek 2 & 0.0015681 & 0.910 \\
+          &Lek 3 & 0.0009271 & 0.296 \\
+\bottomrule
+\end{tabular}
+\label{porównanie:porownanie} % Etykiety dla każdej tabeli musi być unikalna
+\end{table}
+
+foramanto -> duza kontrola, możliwe nienaturalne dźwięki,
 
 
 

@@ -10,7 +10,7 @@ script_dir= os.path.dirname(os.path.abspath(__file__))
 rec_path = os.path.join(script_dir, "..", "..", "sound", "recordings")
 syt_path = os.path.join(script_dir, "..", "..", "sound")
 
-file='/alelong.wav'#'/a_high.wav'
+file='/low_meow.wav'#'/a_high.wav'
 
 
 

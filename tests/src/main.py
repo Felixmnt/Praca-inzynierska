@@ -10,6 +10,9 @@ import source as sr
 import tkinter as tk
 import kl as sim
 import json as j
+import curves as ff
+from area_stuff import *
+
 
 
 ##reading init configs from .jsons
@@ -31,7 +34,7 @@ trakt.get_fs()
 
 kell=sim.simulation_engine(trakt,sim_time)
 srcc=np.zeros(kell.steps)
-ouut = np.zeros(kell.steps)
+ouut=np.zeros(kell.steps)
 '''
 with open("configs/experiment.json", "r", encoding="utf-8") as exp:
     exp = j.load(exp)
@@ -47,97 +50,106 @@ for stp, inf in exp.items():
 
 
 def simm():
-    sectoins_sec=[0.2,0.05,.08,1.07,0.02,0.01,3]#,2.2,2]
 
 
-    trakt.params_n=[0.1,10.99991,1.1,.4]
-    paramsn_2=[0.1,10.99991,1.1,.4]
-
-    trakt.params_A=[2.3, 8.0, 0.5, 14.2, 3.6, 0.9]
-    pramasA_2=[1.3,6,0.9,6.2,3.,2.8]
-    trakt.params_x=[2.1, 3.0, 11.4, 17.6, 19.6, 20.8]
-    pramasx_2=     [2.0,3,8.6,13.2,16.4,17]
 
 
-    paramsn_3=[1,0.61,0.71,0.71]
+    #even idx: letters dura1tions, odd idx: durations of transitoins between them
+    sectoins_sec=[0.2,0.2,
+                  0.3,0.2,#y yi
+                  0.2,0.4,#i ia
+                  0.4,0.3,#a au
+                  2]#[1,0.99,2,0.59,2,0.59,2]#[0.2,0.05,.08,1.07,0.02,0.01,3]#,2.2,2]
 
-    pramasA_3=  [1.8,6.5,1.2,1.9,1.5,2.]#l
-    pramasx_3=      [1.1,3.1,13.3,15.8,16.2,17.5]#l
+    #initial letters
+    trakt.params_n=n["l"]#[0.1,0.1,0.1,0.1]#[0.1,10.99991,1.1,.4]
+    trakt.params_A=A["l"]#[1.8,6.5,1.2,1.9,1.5,2.]#[2.3, 8.0, 0.5, 14.2, 3.6, 0.9]
+    trakt.params_x=x["l"]#[1.1,3.1,13.3,15.8,16.2,17.5]#[2.1, 3.0, 11.4, 17.6, 19.6, 20.8]
 
-    paramsn_4=[0.1,10.99991,1.1,.4]
-    pramasA_4= [2.4, 11.4, 0.9, 2.9, 0.5, 0.8]
-    pramasx_4=[2.2, 6.1, 13.8, 18.4, 19.5, 20.7]
 
-    trakt.calc_tract()
+    l1="ʏ"#"l"#"øː"
+    l2="iː"#"l"
+    l3="a"#"øː"
+    l4="uː"
+    parx=[x[l1],x[l2],x[l3],x[l4]]
+    parA=[A[l1],A[l2],A[l3],A[l4]]
+    parn=[n[l1],n[l2],n[l3],n[l4]]
 
-    parx=[pramasx_2,pramasx_4,pramasx_3]
-    parA=[pramasA_2,pramasA_4,pramasA_3]
-    parn=[paramsn_2,paramsn_4,paramsn_3]
 
-# kell.reset_P()
+    # kell.reset_P()
     kell.get_ref_coefs()
 
     update_state=False
     update_intervel=int(trakt.intp_dec*trakt.fs)
 
+
+    
+    
+    ######  f0 stuff ######
+
+    # control parameters, time stamps and amplitude of every accent and phraze
+    phrse_amp= np.array([0.5])
+    accent_amp= np.array([.5])
+
+    phrse_time= np.array([0.05])
+    accent_times= np.array([0.3,0.6])
+    
+
+
+    #alph: angular freq phraze,  controls steapnes, and decrement of spike
+    a=1.6
+    #beta: angular freq accent, controls steapnes, and decrement of spike
+    b=0.9
+    #gamma:
+    g=.8
+
+
+    f0_p=ff.f0_path(sim_time,a,b,g,trakt.fs)
+    f00=f0_p.get_f0(sim_time,accent_times,phrse_time,accent_amp,phrse_amp,glottis.Period0**-1)
+    f0_p.prepare_f0(trakt.intp_dec,f00)
+
+    plt.plot(f0_p.f0_func)
+    plt.show()
+
+    ######  f0 stuff ######
+    
+
     c=1
     #plt.plot(trakt.analytical_area)
     #plt.show()
     cnt=0
-    fl=0
     b=0
-    tt=90
+    cm =1/2.54
+    plt.figure(figsize=(20*cm,5*cm))
     for i in range(kell.steps):
 
-        src=glottis.Ros_src(i,trakt.fs,trakt.intp_dec,update_intervel)
-        srcc[i]=src
-        kell.KL_solver(src,i)
-
-        #set path for letter transistion
+           #set path for letter transistion
         if(i == int(np.sum(sectoins_sec[0:c])*int(trakt.fs)) and c < len(sectoins_sec) ):
-            #plt.show()
             update_state= not update_state # when odd its time between letters-> update trakt
+
             if(update_state):
-               # print(c)
-                trakt.get_path_to_next_state(parx[c-int(c/2)-1],parA[c-int(c/2)-1],parn[c-int(c/2)-1],sectoins_sec[c])
+                trakt.cosine_intep(parx[c-int(c/2)-1],parA[c-int(c/2)-1],parn[c-int(c/2)-1],sectoins_sec[c])
                 trakt.calc_tract()
 
                 xx = [x * 10 for x in trakt.params_x]
-                plt.plot(xx,trakt.params_A, 'o', color='blue')
-                plt.plot(trakt.analytical_area,label=f'c:{c}')
-                #plt.plot(trakt.curr_area_func)
-
+                plt.plot(xx,trakt.params_A, 'o')
+                plt.plot(trakt.analytical_area,label=f'c:{ c}')#trakt.params_n[0]}')
+                for z in range(6):
+                    plt.plot(trakt.path_to_next_state_x[z]*10,trakt.path_to_next_state_A[z],'--')
             c+=1 # breakpoints at next timestops
-
-
-            
-            
-
             b=0
-            #plt.show()
-            #plt.plot(trakt.path_to_next_state_x[4],trakt.path_to_next_state_A)
-            #print(trakt.path_to_next_state_x)
-            #plt.plot(trakt.path_to_next_state)
-            #set next znacznik for update_param()
 
-           # update_param(i)
-            #plt.plot(trakt.analytical_area)
-            #plt.plot(trakt.curr_area_func)
-            #print("b",b)
 
-        if fl==1 and i//glottis.Period0==1:
-           tt+=3*trakt.intp_dec
-           #glottis.Period0=tt**-1
-           fl=0
-
+        #how often is area func and f0 updated 
         if update_intervel==0:
+            #glottis.change_phase(trakt.intp_dec*f0_p.f0_func[int(i/trakt.intp_dec)])
+            
+            glottis.change_phase(f00[i])
 
-            #print(glottis.Period0**-1)
-            fl=1
+
 
             if(update_state and b<trakt.path_to_next_state_A[1].shape[0] ):
                 for j in range(6):
-                    #print(trakt.path_to_next_state_x[j][:])
                     trakt.params_A[j]=trakt.path_to_next_state_A[j][b]
                     trakt.params_x[j]=trakt.path_to_next_state_x[j][b]
                     if j<4:
@@ -150,9 +162,12 @@ def simm():
                 cnt+=1
             update_intervel=int(trakt.intp_dec**(-1))
             #print(i)
-
         update_intervel-=1
 
+        #basic simulation
+        src=glottis.Ros_src(i,trakt.fs,trakt.intp_dec,update_intervel)
+        srcc[i]=src
+        kell.KL_solver(src,i)
 
 
 
@@ -161,10 +176,9 @@ def simm():
     yy = [y * 1 for y in trakt.params_A]
     print("ta",trakt.params_A[:])
     #x,y=trakt.params_x[:]*100, trakt.params_A[:]*100
-    print(xx)
-
+    plt.plot(trakt.analytical_area,label=f'c:{ trakt.params_n[0]}')
     plt.plot(xx,yy, 'o', color='red', label='points')
-    plt.plot(trakt.analytical_area)
+    #plt.plot(trakt.analytical_area)
     #plt.plot(trakt.curr_area_func)
     plt.legend()
     plt.grid()
@@ -181,9 +195,11 @@ simm()
 
 
 
+#cutoff above niquist
+p=sim.butter(kell.out_sig.copy(),trakt.fs,trakt.fs/2-400,"lowpass")
 
-p=kell.out_sig.copy()
 plt.show()
+p=kell.out_sig.copy()
 
 
 if np.max(np.abs(p)) > 0:

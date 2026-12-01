@@ -8,23 +8,23 @@
 
 #### (minimalne)
 
-[ ] modularność: model geometrii, symulacji i źródła powinny być wymienne w zależności od potrzeb bez wpływu na pozostałe elementy
-[ ] możliwość wizualizaji funkcji transferu oraz spektografów
-[ ] konfigurowanie i wczytywanie eksperymentów za pomocą pliku json
-[x] implemntacja modelu głośni LF albo Rosenberga
-[x] implementacja modelu parametrycznego Birkholz'a
-[ ] znajdowanie funkcji przekroju na podstawie formantów
-[ ] odczytywanie formantów z spektogramu
-[ ] eksperymenty: przejścia między głoskami, porównanie z syntezą formantową
-[x] implmenentacja podstawowaego solvera falowego KL
+- [ ] modularność: model geometrii, symulacji i źródła powinny być wymienne w zależności od potrzeb bez wpływu na pozostałe elementy
+- [ ] możliwość wizualizaji funkcji transferu oraz spektografów
+- [ ] konfigurowanie i wczytywanie eksperymentów za pomocą pliku json
+- [x] implemntacja modelu głośni LF albo Rosenberga
+- [x] implementacja modelu parametrycznego Birkholz'a
+- [ ] znajdowanie funkcji przekroju na podstawie formantów
+- [ ] odczytywanie formantów z spektogramu
+- [ ] eksperymenty: przejścia między głoskami, porównanie z syntezą formantową
+- [x] implmenentacja podstawowaego solvera falowego KL
 
 
 #### (docelowe)
-[ ] dokładniejsze modelowanie strat energii
-[ ] możliwość syntezy fryktyw(turbulence injection)
-[ ] prosta maniuplacja cecham głosu mówcy 
-[ ] implementacja ulepszonych wersji KL
-[ ] wykrywanie f0 oraz formantów z nagrania i modelowanie traktu na ich podstawie?
+- [ ] dokładniejsze modelowanie strat energii
+- [ ] możliwość syntezy fryktyw(turbulence injection)
+- [ ] prosta maniuplacja cecham głosu mówcy 
+- [ ] implementacja ulepszonych wersji KL
+- [ ] wykrywanie f0 oraz formantów z nagrania i modelowanie traktu na ich podstawie?
 
 
 #### Podstawowe parametry kontroli modelu:
@@ -57,9 +57,19 @@
 ### architektura plików
 
 - Dyplom-styl/ - kod źródłowy dokmentu na podstawie templatki, kompliacja za pomocą programu latexmk
-- main_code/ - kod źródłowy programu. Docelowo w cpp. 
-- tests/ - folder w którym są proste implementacje potencjalnie wykorzystywnaych algorytmów napisanych w pythonie, by upewnić się że logika jest poprawana, i lepiej zroumieć algorytmy.
 - pics/ - folder w którym zawate wyniki
+- tests/main.py
+- tests/source.py -  
+- tests/tract.py
+- tests/wav_io.py
+- tests/plot.py
+- tests/kl.py
+- tests/area_stuff.py - 
+- tests/
+
+
+
+
 
 ### kowencja nazywania plików
 
@@ -82,7 +92,8 @@ Rosenberga o pulsacji 200hz oraz dodano szum bedzie:
 #### Obecne problemy:
 
 
-- rozpoznawalność liter dalej może nie być zadowalająca
+- metoda przejścia między głoskami
+
 
 kl:
 
@@ -100,28 +111,38 @@ src:
 
 rowzinięcie slovera kl:
 - [x] rozbudować o uwzględnienie tłumienia(basic model)
+- [ ] zmienić by sterowanie długością traktu było niezależne do fs
 
 rozinięcie sterowania traktem:
-- [ ] dodać funkcje mapującą model na gotowe funkcje przekroju 
 - [x] przetestować działanie modelu przy zmianie paramterów
-- [ ] dodać przejścia mięzy literami
+- [x] dodać przejścia mięzy literami
+- [ ] inne metody interpolacji
+
+
+f0:
+- [ ] zimplementować model kontroli f0 Fujisakiego 
+- [ ] dodać parsowanie liter na fonemy za pomoca biboteki
+
+
 
 część testowa/badawcza:
 - [ ] dodać funckję wyznaczjącą formanty z spektogramów 
-- [ ] implementacja przejść między literami
+- [ ] opracować sposób aproksymacji przejść między kolejnymi literami
+
+
+
+
 
 other:
 - [X] zaimplementować model parametryczny brickholza(16/11 paramtrów) 
-- xx] dodać możliwość ustawiania scenariuszy za pomocą jsona
+- [ ] dodać możliwość ustawiania scenariuszy za pomocą jsona
 - [x] refaktoryzacja
 - [x] uzupełnić źródła i zaktualizować .md pod obecne plany
-- [ ] qol: automatyczne parsowanie nazw plików w zależności od testów
-- [ ] upewnić się że funkcja dyskretyzacująca działa poprawnie
-
 
 
 jak będzie czas:
 
+- [ ] dodać funkcje mapującą model na formanty 
 
 
 
@@ -129,22 +150,28 @@ tekst:
 - [x] rozpisać rozdziały
 
 - [ ] ch1-Teroia artykulacyjnej syntezy mowy:
-    - [ ] skład dźwieku- formanty,f0 
     - [ ] Anatomia traktu głoswoego
     - [ ] Trakt jako tuba otwarta z jednaj strony oraz Równanie Webstera
     - [ ] model źródło-filtr
+        - [ ] źródło
+        - [ ] filtr
+    - [ ] składowe sygnału mowy formanty(?)
+    - [ ] porównanie z innymi metodami: FDTD,FEM,synteza formantowa
+    - [ ] modele 1d?
 
-
-- [ ] ch2-Model Kellyego-Lochbauma, jego ograniczenia oraz rozwinięcia:
+- [ ] ch2-Model Kellyego-Lochbauma, jego ograniczenia oraz rozwinięcia:(wyzwania modelu?)
     - [ ] Trakt jako filtr iir
     - [ ] wyprowadzenie scattering eq
     - [ ] Modelowanie strat energii
-    - [ ] częstotliwość
- 
+    - [ ] częstotliwość próbkowania
+    - [ ] plosives, frictives
+
 - [ ] ch3:Architektura oraz sterowanie systemem:
     - [ ] omówienie klas oraz "interfejsu"
     - [ ] źródło pobudzenia
-    - [ ] Sterowanie geometrią 
+    - [ ] f0 i prozodia
+    - [ ] Sterowanie geometrią
+        - [ ] metody interpolacji, heurystyki
     - [ ] zczytywanie danych z pliku
     - [ ] walidacja działania modelu
     - [ ] analiza poprawności numeycznej
@@ -153,7 +180,7 @@ tekst:
 
 - [ ] ch4- eksperymenty:
     - [ ] metodyka badań
-        - [ ] analiza spektogramów za pomocą praat 
+        - [ ] analiza spektogramów za pomocą lpc
         - [ ] synteza formantowa
     - [ ] synnteza pojedynczych fonemów 
     - [ ] porównanie przejść między fonemami za pomocą syntezy formantowej oraz kl
@@ -164,8 +191,8 @@ tekst:
 
 errs:
 - [x] obsłużyć A(x)=0 
-
-
+- [ ] przy szybkich przejściach traktu(rzędu ~30 ms) pojawia się nadmiar energii w wysokich pasmach 
+"kliknięcia", -> albo lepsze modelowanie strat energii, lepsze moetody interpolacji, albo wyższa rozdzielczość
 
 #### Najważniejsze źródła:
 
@@ -194,3 +221,6 @@ Model paramteyczny traktu głosowego, w artykule jest też kilka gotowych funkcj
 Arytkuł modelu głośni:
 [Stochastic models of glottal pulses from the Rosenberg and Liljencrants-Fant models with unified parameters](https://www.sciencedirect.com/science/article/pii/S0885230821000322)
 
+
+
+### Założenia programu:

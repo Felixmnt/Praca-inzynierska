@@ -45,7 +45,7 @@ class Tract:
 
 
         #====== movement/interpolation parameters========
-        self.intp_dec=1/5 #częstotliwo
+        self.intp_dec=1/100 #update freq *-1
         self.arr: np.ndarray = np.empty(0, dtype=np.float64)
         self.path_to_next_state_A=np.empty(6,dtype=object)
         self.path_to_next_state_x=np.empty(6,dtype=object)
@@ -82,7 +82,7 @@ class Tract:
 
         self.get_fs()
         
-        eps=0.00000001
+        eps=1e-13
 
         for i in range(self.analytical_area.shape[0]):
             icm=i*self.step#i in cm
@@ -106,17 +106,42 @@ class Tract:
                 self.analytical_area[i]=self.params_A[5]
 
             if self.analytical_area[i]<=0:
-                self.analytical_area[i]=0.00000000001
-           
+                self.analytical_area[i]=eps           
         self.discretize()
 
         return self.analytical_area
 
 
+   # def calculate_path():
+
+    
+    
+    #IN: 4 2-element arrays corrseponding to A[x],x,n and time between letters
+    #OUT: nonlinear pat to next point using cosine interpolation 
+    def cosine_intep(self,x_next,A_next,n_next,t_between_st):
+        steps=int(t_between_st*int(self.fs*self.intp_dec))
+       
+        x_sync= lambda x,x_p,x_n:((x-x_n)/(x_p-x_n))  
+
+        for i in range(6):
+
+            scale_A=(A_next[i]-self.params_A[i])
+            move_A= (A_next[i]-self.params_A[i])/2+self.params_A[i]
+
+            #aviod invalid values
+            if(scale_A==0 or (self.params_x[i]-x_next[i])==0):
+                self.path_to_next_state_x[i]=np.linspace(self.params_x[i],x_next[i],steps)
+                self.path_to_next_state_A[i]=np.linspace(self.params_A[i],A_next[i],steps)
+            else:
+                self.path_to_next_state_x[i]=np.linspace(self.params_x[i],x_next[i],steps)
+                self.path_to_next_state_A[i]=(np.cos(x_sync(self.path_to_next_state_x[i],self.params_x[i],x_next[i])*np.pi)/2)*scale_A+move_A
+            if i < 4:
+                self.path_to_next_state_n[i]=np.linspace(self.params_n[i],n_next[i],steps)
+
+
 
     #IN: 4 2-element arrays corrseponding to A[x],x,n and time between letters
     #OUT: 
-
     def get_path_to_next_state(self,x_next,A_next,n_next,t_between_st):
         steps=int(t_between_st*int(self.fs*self.intp_dec))
         
