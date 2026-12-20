@@ -138,6 +138,43 @@ class Tract:
             if i < 4:
                 self.path_to_next_state_n[i]=np.linspace(self.params_n[i],n_next[i],steps)
 
+    #crazy stuff
+    def path_for_r(self,x_next,A_next,n_next,t_between_st):
+        
+        steps=int(t_between_st*int(self.fs*self.intp_dec))
+        #duration of one tounge move in secs 
+        swing_dur=0.05
+        swing_dur_fs=int(swing_dur*int(self.fs*self.intp_dec))
+        swing_times=int(steps/swing_dur_fs)
+        self.path_to_next_state_x[4]=np.zeros(steps)
+        self.path_to_next_state_A[4]=np.zeros(steps)
+        print(len(self.path_to_next_state_x[4]))
+
+        print(swing_times)
+
+        for i in range(swing_times-1):
+
+            if((i/2)==0):
+                self.path_to_next_state_x[3][i*swing_dur_fs:(i+1)*swing_dur_fs]=np.linspace(self.params_x[3],x_next[3],swing_dur_fs)
+                self.path_to_next_state_A[3][i*swing_dur_fs:(i+1)*swing_dur_fs]=np.linspace(self.params_A[3],A_next[3],swing_dur_fs)
+          
+                self.path_to_next_state_x[4][i*swing_dur_fs:(i+1)*swing_dur_fs]=np.linspace(self.params_x[4],x_next[4],swing_dur_fs)
+                self.path_to_next_state_A[4][i*swing_dur_fs:(i+1)*swing_dur_fs]=np.linspace(self.params_A[4],A_next[4],swing_dur_fs)
+            else:
+               #print("=======")
+               #print(i)
+               #print("hap",np.shape(self.path_to_next_state_x[4][i*swing_dur_fs:(i+1)*swing_dur_fs]))
+               #print("sad",np.shape(np.linspace(self.params_x[4],x_next[4],swing_dur_fs)))
+               #print("params_x[4]:", np.shape(self.params_x[4]))
+               #print("Target:", self.path_to_next_state_x[4].shape)
+               #print("x_next[4]:", np.shape(x_next[4]))
+               #print(swing_dur_fs)
+
+                self.path_to_next_state_x[3][i*swing_dur_fs:(i+1)*swing_dur_fs]=np.linspace(x_next[3],self.params_x[3],swing_dur_fs)
+                self.path_to_next_state_A[3][i*swing_dur_fs:(i+1)*swing_dur_fs]=np.linspace(A_next[3],self.params_A[3],swing_dur_fs)
+
+                self.path_to_next_state_x[4][i*swing_dur_fs:(i+1)*swing_dur_fs]=np.linspace(x_next[4],self.params_x[4],swing_dur_fs)
+                self.path_to_next_state_A[4][i*swing_dur_fs:(i+1)*swing_dur_fs]=np.linspace(A_next[4],self.params_A[4],swing_dur_fs)
 
 
     #IN: 4 2-element arrays corrseponding to A[x],x,n and time between letters

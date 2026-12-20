@@ -5,6 +5,40 @@ import matplotlib.pyplot as plt
 
 
 
+class events:
+
+
+    def __init__(self,ty,dur):
+        self.fin_duration=dur
+        self.event_type=ty#whitespace,transition between letters, letter
+        
+
+
+    #handling all event types:
+    #whtespace: podaj zero do update int
+    #trans lett: take next and prev lement from list and calc tract path, src path
+    #letter if r,w : call path trans -> maybe r and w should be handeld as trans lett?
+
+
+
+
+def ponemes_2_events(string):
+
+    for i in string:
+
+        #every other
+        pass
+#        if i == 'a':
+            
+            
+
+
+
+
+
+
+
+
 
 class word_analyzer:
 
@@ -17,10 +51,17 @@ class word_analyzer:
     def get_pehnomes_durations(self):
         pass
 
-     
 
+    def get_accent_and_phraze_times():
 
-    def get_tract_paths(self):
+     pass
+
+    #IN: previos phoneme and next poneme type letter
+
+    def get_tract_paths(self,prev_lett,next_lett):
+
+        #if 
+
 
         pass
 

@@ -1,57 +1,52 @@
-\chapter{Architektura oraz parametry systemu}
-
-
-
-
-\section{Podejscie implementacyjne}
-
-%Architektura obiektowa, wczytywanie jsonów
-
-Z myślą o potencjanym przyszłym rozwoju programu zdecydowano sie na architekturę obiektową. 
-Trakt, model źródła oraz silnik moją sowje klasy komunikujące się ze sobą. Dodatkowo zaimplementowano jeszcze sekcję plotującą
-oraz 
-
-
-
-\section{źródło pobudzenia}
-
-
-Częstym źródłem pobudzenie jest swartooth [..]
-
-W nieniejszej pracy zdecydwoano jednak na implementację modelu głośći rosenberga \cite opisanej wzorem:
-
-$$ $$
-
-Model może być kontrolowany za pomocą trzech parametrów.
+\chapter{Architektura systemu}
 
 
 
 
 
-Wedle modelu źródła-filtr 
-
-
-
-\subsection{walidacja działania modelu}
-
-$$ f_n= $$
 
 
 
 
-%% na końcu zestawienie parametrów
+\section{Time events}
 
-\section{Sterowanie geometrią traktu}
-
-
-\subsection{}
+co litere przerwanie i scierzka wyznaczana
 
 
 
-\subsection{modelowanie przejść między głoskami}
 
-Modelowanie ruchu traktu
-%podzielenie traktu na 2 oral/pharynx
+
+\section{}
+\section{}
+\section{}
+
+
+
+
+\section{Parser}
+
+
+
+Do przetworzenia ciągu znaków na fonemy wykorzystana zsotala zewnętrzna biboteka. Tak 
+przygotowany tekst zoststaje przetworzony do dalszego przetwarzania.
+
+
+
+1. pareser returns pehnomes with accents and timestamps
+
+2. accents and phrases are deleted -> return timestamps of phrases and accents for f0
+
+3. main proscessing- return  accents and timestamps of individual pohnemes to file
+
+4. from file process all leters and pack them to objects, which pack to list 
+
+
+
+
+in main:
+
+
+for letters in list
 
 
 
@@ -64,23 +59,18 @@ Modelowanie ruchu traktu
 
 
 
-\section{Dopasowywanie parametrów modelu do zewnętrznych funkcji przekroju}
 
 
 
-Funkcja ta została zimplementowana ze względu na chęć zrobienia przejść mniędzy literami, oraz możliwość
-wczytywania do programu funkcji przekroju z gotowych zbiorów.
-Model Brickholtza opiera się na wyznaczeniu pięciu puntów oraz "ostrości" funkcji 
-
-Wiec aby móc zrobic pzejscia między gotowymi funkcjami konieczne jest znalezienie optymalnych parametrów modelu
-
-W przypadku idealym można by to sprowadzic do znajdowania makksimum oraz minimum odpowiadajacych punktom
-jednak nie mozna bo momga byc bardziej skomplikowane w
-
-\section{Analiza poprawności numerycznej systemu}
 
 
-\subsection{parametry kontrolne}
+
+
+
+
+
+
+
 
 
 

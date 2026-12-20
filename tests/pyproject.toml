@@ -17,6 +17,7 @@ dependencies = [
     "librosa>=1.0.0",
     "tinker>=0.35.0",
     "praat-parselmouth>=0.4.7",
+    "sounddevice>=0.5.6",
 ]
 
 [project.scripts]

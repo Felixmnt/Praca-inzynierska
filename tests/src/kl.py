@@ -54,10 +54,10 @@ class simulation_engine:
 
 
     def reset_P(self):
-        self.Pf.fill(1100.)
-        self.Pb.fill(1100.)
-        self.Pf.fill(1100.)
-        self.Pb.fill(1100.)
+        self.Pf.fill(00.)
+        self.Pb.fill(00.)
+        self.Pf.fill(00.)
+        self.Pb.fill(00.)
     
 
     def print_P(self):
@@ -72,7 +72,7 @@ class simulation_engine:
     def get_ref_coefs(self):
         area_func_imp=np.zeros(len(self.trakt_sim.curr_area_func),dtype=np.double)
         #added small num to prevent /0
-        curr_area_func_np=np.array(self.trakt_sim.curr_area_func)+0.0000000001
+        curr_area_func_np=np.array(self.trakt_sim.curr_area_func)+0.0000000000000000000001
         # Z=(rho*c)/A
         area_func_imp[:]=(tr.sound_speed*tr.air_dens)/curr_area_func_np[:]
         #self.ref_coefs=np.zeros(len(self.trakt_sim.curr_area_func)-1)
@@ -89,21 +89,33 @@ class simulation_engine:
     prev_lip=0.
     #IN: glottal_source, curr_area_func
     #OUT: raw_tract_signal
+
+    fl=0
     def KL_solver(self,src,i):
 
-        self.Pft[0]=self.Pb[0]*0.97+src
+
+        if i==100000:
+            pass
+        zero_idx =np.flatnonzero(self.trakt_sim.curr_area_func<=0.01)
+        if zero_idx.size>0 and self.fl==0:
+            #src=0.9*10**-4
+            self.reset_P()
+            self.fl=1
+
+        self.Pft[0]=self.Pb[0]*0.97+src#*1100
         
         
+            #self.Pft[0]=1#random.random()*0.9   
 
         self.Pft[1:]=self.Pf[:-1]*np.sqrt(1-self.ref_coefs[:]**2)-self.Pb[1:]*self.ref_coefs[:]#update foward waves
         self.Pbt[:-1]=self.ref_coefs[:]*self.Pf[:-1]+np.sqrt(1-self.ref_coefs[:]**2)*self.Pb[1:]
         
         #lip reflection of foward wave
-        self.Pbt[-1] =self.Pf[-1]*-0.75
+        self.Pbt[-1] =self.Pf[-1]*-0.85
 
         #adding noise foe frcitive(will be replaced with something better)
-        if 1==0:
-            self.Pft[-14]*=random.random()*0.7   
+    
+            #self.Pft[zero_idx[0]-1]*=random.random()*0.2   
 
 
         #x= self.Pft
@@ -111,14 +123,16 @@ class simulation_engine:
         #damiping
         self.Pf=self.Pft.copy()*0.999
         self.Pb=self.Pbt.copy()*0.999
-        a=0.93
+
+        #lowpass
+        a=0.90
         self.Pf[-1]=(1-a)*self.Pf[-1]+self.Pfpr*a
         self.Pb[-1]=(1-a)*self.Pb[-1]+self.Pbpr*a
         
         self.Pfpr=self.Pf[-1]
         self.Pbpr=self.Pb[-1]
 
-        self.out_sig[i]=(self.Pf[-1]+self.Pb[-1])-0.79*self.prev_lip
+        self.out_sig[i]=(self.Pf[-1]+self.Pb[-1])-0.59*self.prev_lip
         self.prev_lip=self.Pf[-1]+self.Pb[-1]
 
         return self.Pf[-1]
