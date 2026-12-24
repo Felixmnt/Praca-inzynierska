@@ -313,11 +313,6 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/polish.lbx
 INPUT /usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/polish.lbx
 INPUT /usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/polish.lbx
 OUTPUT .build/main.bcf
-INPUT .build/main.bbl
-INPUT .build/main.bbl
-INPUT .build/main.bbl
-INPUT .build/main.bbl
-INPUT .build/main.bbl
 INPUT .build/main.out
 INPUT .build/main.out
 INPUT .build/main.out
@@ -398,6 +393,10 @@ OUTPUT .build/chapter1.aux
 INPUT ./chapter1.tex
 INPUT ./chapter1.tex
 INPUT chapter1.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtt.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtt.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtt.fd
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/txfonts/t1xtt.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/fira/FiraSans-Bold-osf-t1.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/fira/FiraSans-Bold-osf-t1.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/fira/FiraSans-Bold-osf-t1--base.tfm
@@ -541,6 +540,7 @@ INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Book.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Regular.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb

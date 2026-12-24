@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.8)  19 DEC 2026 20:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.8)  24 DEC 2026 14:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -945,10 +945,10 @@ File: t1ntxtlf.fd 2021/05/24 v1.1 font definition file for T1/ntx/tlf
 )
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 12.0pt on input line 42.
- (.build/main.aux (.build/title_page.aux)
+ (.build/main.aux
 Package babel Info: 'polish' activates 'polish' shorthands.
-(babel)             Reported on input line 11.
- (.build/abstract.aux) (.build/introduction.aux) (.build/chapter1.aux) (.build/chapter2.aux) (.build/chapter3.aux) (.build/chapter4.aux) (.build/chapter5.aux) (.build/conclusions.aux) (.build/appendixA.aux))
+(babel)             Reported on input line 10.
+ (.build/title_page.aux) (.build/abstract.aux) (.build/introduction.aux) (.build/chapter1.aux) (.build/chapter2.aux) (.build/chapter3.aux) (.build/chapter4.aux) (.build/chapter5.aux) (.build/conclusions.aux) (.build/appendixA.aux))
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 42.
@@ -1059,8 +1059,9 @@ Package biblatex Info: Automatic encoding selection.
 \openout3 = `main.bcf'.
 
 Package biblatex Info: Trying to load bibliographic data...
-Package biblatex Info: ... file 'main.bbl' found.
- (.build/main.bbl)
+Package biblatex Info: ... file 'main.bbl' not found.
+
+No file main.bbl.
 Package biblatex Info: Reference section=0 on input line 42.
 Package biblatex Info: Reference segment=0 on input line 42.
 \c@lstlisting=\count491
@@ -1068,7 +1069,7 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
 Package hyperref Info: Link coloring OFF on input line 42.
- (.build/main.out) (.build/main.out)
+(.build/main.out) (.build/main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
@@ -1171,76 +1172,97 @@ LaTeX Font Info:    Font shape `T1/FiraSans-OsF/book/n' will be
 
 ]
 Rozdzia\l  1.
+
+LaTeX Warning: File `trakt_rys.png' not found on input line 73.
+
+
+./chapter1.tex:73: Package pdftex.def Error: File `trakt_rys.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.73 ...phics[width=0.49\linewidth]{trakt_rys.png}
+                                                  %
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+LaTeX Font Info:    Trying to load font information for T1+ntxtt on input line 73.
+(/usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtt.fd
+File: t1ntxtt.fd 2012/04/20 v3.1
+)
+LaTeX Font Info:    Font shape `T1/ntxtt/m/n' will be
+(Font)              scaled to size 12.0pt on input line 73.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/b/n' in size <12> not available
-(Font)              Font shape `T1/FiraSans-OsF/bold/n' tried instead on input line 76.
+(Font)              Font shape `T1/FiraSans-OsF/bold/n' tried instead on input line 82.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/bold/n' will be
-(Font)              scaled to size 12.0pt on input line 76.
+(Font)              scaled to size 12.0pt on input line 82.
+ [9]
 
-LaTeX Warning: Citation '' on page 9 undefined on input line 86.
+LaTeX Warning: Citation '' on page 10 undefined on input line 143.
 
-[9]
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 152.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 152.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 6.6pt on input line 95.
+(Font)              scaled to size 6.6pt on input line 152.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 152.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 152.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
+(Font)              scaled to size 6.6pt on input line 152.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 152.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 152.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 95.
- (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+(Font)              scaled to size 6.6pt on input line 152.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 152.
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 95.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 152.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 95.
+LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 152.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxmia.fd
 File: untxmia.fd 2024/04/09 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 152.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 152.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.6pt on input line 95.
-LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 95.
+(Font)              scaled to size 6.6pt on input line 152.
+LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 152.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 152.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 152.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
-LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 95.
+(Font)              scaled to size 6.6pt on input line 152.
+LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 152.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 152.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 152.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
+(Font)              scaled to size 6.6pt on input line 152.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 152.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 152.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
+(Font)              scaled to size 6.6pt on input line 152.
 
 Overfull \hbox (6.0pt too wide) has occurred while \output is active
 [][][][][][][][][][][] 
@@ -1255,18 +1277,10 @@ Package fancyhdr Warning: \headheight is too small (30.0pt):
 
 [10]
 
-LaTeX Warning: Citation '' on page 11 undefined on input line 251.
+LaTeX Warning: Citation '' on page 11 undefined on input line 320.
 
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.95pt on input line 308.
-
-Overfull \hbox (26.02867pt too wide) in paragraph at lines 309--320
- [][] 
- []
-
-)
 Package babel Info: 'polish' activates 'polish' shorthands.
-(babel)             Reported on input line 83.
+(babel)             Reported on input line 322.
 
 Overfull \hbox (6.0pt too wide) has occurred while \output is active
  [][][][][][][][][][][]
@@ -1280,21 +1294,41 @@ Package fancyhdr Warning: \headheight is too small (30.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.43997pt}.
 
 [11]
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 10.95pt on input line 377.
+
+Overfull \hbox (26.02867pt too wide) in paragraph at lines 378--389
+ [][] 
+ []
+
+)
+Overfull \hbox (6.0pt too wide) has occurred while \output is active
+[][][][][][][][][][][] 
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (30.0pt): 
+(fancyhdr)                Make it at least 33.87798pt, for example:
+(fancyhdr)                \setlength{\headheight}{33.87798pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-3.87798pt}.
+
+[12]
 \openout2 = `chapter2.aux'.
 
- (./chapter2.tex [12
-
-
-
-
-]
+ (./chapter2.tex
 Rozdzia\l  2.
 
 Underfull \hbox (badness 10000) in paragraph at lines 1--1
 []\T1/FiraSans-OsF/book/n/24.88 Model kellyego-Lochbauma, jego
  []
 
-) [13]
+) [13
+
+
+
+
+]
 \openout2 = `chapter3.aux'.
 
  (./chapter3.tex [14
@@ -1385,35 +1419,51 @@ Package fancyhdr Warning: \headheight is too small (30.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.86797pt}.
 
-[27]
-
-Package caption Warning: Unused \captionsetup[figure] on input line 432.
-See the caption package documentation for explanation.
-
-(.build/main.aux (.build/title_page.aux) (.build/abstract.aux) (.build/introduction.aux) (.build/chapter1.aux) (.build/chapter2.aux) (.build/chapter3.aux) (.build/chapter4.aux) (.build/chapter5.aux) (.build/conclusions.aux) (.build/appendixA.aux))
+[27] (.build/main.aux (.build/title_page.aux) (.build/abstract.aux) (.build/introduction.aux) (.build/chapter1.aux) (.build/chapter2.aux) (.build/chapter3.aux) (.build/chapter4.aux) (.build/chapter5.aux) (.build/conclusions.aux) (.build/appendixA.aux))
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 3E10D2155A843A39992BF70CE213D41F;6273.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: 3E10D2155A843A39992BF70CE213D41F;6273
+(rerunfilecheck)             After:  DB90E3DD2015F00DD6115E3B83ED26A3;6582.
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                main
+(biblatex)                and rerun LaTeX afterwards.
+
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 28790 strings out of 467356
- 488482 string characters out of 5418691
- 1369496 words of memory out of 6000000
- 57326 multiletter control sequences out of 15000+600000
- 826517 words of font info for 109 fonts, out of 8000000 for 9000
+ 28861 strings out of 467356
+ 489909 string characters out of 5418691
+ 1369475 words of memory out of 6000000
+ 57391 multiletter control sequences out of 15000+600000
+ 826839 words of font info for 110 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  81i,14n,120p,892b,2270s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Bold.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Book.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Regular.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on .build/main.pdf (27 pages, 326979 bytes).
+
+pdfTeX warning (dest): name{section*.6} has been referenced but does not exist, replaced by a fixed one
+
+</usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Bold.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Book.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Regular.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
+Output written on .build/main.pdf (27 pages, 332268 bytes).
 PDF statistics:
- 456 PDF objects out of 1000 (max. 8388607)
- 361 compressed objects within 4 object streams
- 82 named destinations out of 1000 (max. 500000)
+ 466 PDF objects out of 1000 (max. 8388607)
+ 369 compressed objects within 4 object streams
+ 86 named destinations out of 1000 (max. 500000)
  334 words of extra memory for PDF output out of 10000 (max. 10000000)
 

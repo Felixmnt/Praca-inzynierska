@@ -18,13 +18,15 @@
 \chapter{Teoria Artykulacyjnej syntezy mowy}
 \label{rozdzial1}
 
+%pierwszy akapit streszczający cały rozdział
+
 W tym rozdziale zostaną omówione pojęcia z zakresu fizyki oraz
 przetwarzania sygnałów które pozwolą na zrozumienie działania oraz ideii 
 arytuklacyjnej syntezy mowy. Na począktu rozparzona zostanie linearyzacja 
 równań mechniki płynów oraz idące za tym konsekwencje. Po krótce przedsawone zostaną wielkości
-akustyczne
+akustycze
 Następnie omówione zostaną rezonanse w tubie, równanie 
-oraz wpływ szerorkości przekroju na częstotliwości rezonanasowe.
+oraz wpływ szeorkości przekroju na częstotliwości rezonanasowe.
 W końcu przedstawiony zostenie model źródło-filtr oraz jego interpretacja w jako filtr iir+lpc.
 
 
@@ -43,10 +45,20 @@ z równań wyprowadzony zostanie równanie webstera oraz omówione zostanie jego
 diałania systemu. Na podstawie owych równań przedstawiony zostanie model źródło-filtr.
 Na końcu przedstawione zostaną metody symulacji bazujące na powyższym modelu.
 
+%drugi wprowadzający pojęcie syntezy artykulacyjnej, może też jakeś krótkie spojrzenie historyczne?
+Artykulacyjna synteza mowy byla jedną z pierwszych prób syntezy mowy 
+
+\section{Anatomia traktu głosowego}
+
+% omówienie systemu który będzie modelowany- wimienienie najważniejszych elementów oraz ich
+% funckji bez wchodzienia w detale matematyczno-fizyczne (to w kolejnych sekcjach/rozdziałach)
+% tract, teeth, glottis, lips, velum, nastal trakt 
+% lungs, glottis: impulsy woietrza są wejściem
+
+Zasadnym jest przyjrzeć się systemowi, który jest modelowany.
 
 
 
-\section{Anatomia traktu głoswoego}
 
 
 Ponieważ artykulacyjna synteza mowy opiera się na symulacji traktu głosowego,
@@ -56,19 +68,64 @@ zasadnym jest przyjrzenie się konstrukcji oraz działaniu tego narządu.
 Poniższy rysunek przedstawia przekrój traktu głosowego:
 
 
+  \begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.49\linewidth]{trakt_rys.png}%
+    %\caption{Box}
+    \label{źródło: https://www.lucidaccent.com/blog/the-vocal-cords}
+  \end{figure}
+%TODO: usupełnić polskie nazwy na rysunku
+
+Działanie układu można rozidzielić na dwie sekcje 
+
+
+\subsection{Płuca i głośnia}
+
+% opisac cyk oddeachu- mowa wytwarzana jest w fazie wydechu. Powietrze wypuszczane przez płuca 
+% powoduje ruch strung głosowych co traktu przekazywany jest powietrze o cykicznej zmianiae ciśnienia 
+% może też fazy strun - aspiration otwarta, þoł zaminięta 
+
+
+
+Cykl oddychania wdech/ wydech mowa wytwarzania jest w fazie wydechu
+
+Powietrze
 
 
 
 
 
-tract, teeth, glottis, lips, 
+\subsection{Trakt i krtań}
+
+%krtań i jama ustna jak konkretnie pracują króto (w jamie ustnej głównie język i żuchwa i think) 
+%powietez cyklicznie podawane przez głośnie jest dalej kształtowane w krtani głoswoej i jamie ustnej
+% gesty rozszerzania i zwężania krtani gesty przez język, przy niektórych literach dodatkowo otwierany
+
+%additionally:
+% ostatnim elementem mającym znaczenie dla sygnały są zęby i lips 
+%jest przewód nosowy a dźwięk słyszany przez odbiorcę jest mieszaniną dwóch źródeł
+
+
+gardło trakn
+
+Trakt podczas mowy kształtowany 
+
+
+
+Dodatkowo na kształt mowy wpływ mają jeszcze
+
+
+
+\section{Zachowanie falowe dźwięku}
 
 
 
 
 
 
-\section{zachowanie falowe dźwięku}
+modelowanie matematyczne traktu
+
+
 
 
 
@@ -77,7 +134,7 @@ tract, teeth, glottis, lips,
 %cel: zobrazować ograniczenia systemu(brak turbulencji i strat energii)
 
 Dźwięk a co za tym idzie ludzka mowa z fizycznego punktu widzenia jest
-zmianą ciśnienia w ośrodku(najczęściej powietrza). Aby poddać analizie   
+zmianą ciśnienia w ośrodku(najczęściej powietrza). Aby poddać analizie
 owe zjawisko należy sięgnać do praw rządzący mechanią płynów. Ponieważ
 możemy zastosować pwne uproszeczenia, w wyniku których wychodzimy z wzorów.
 
@@ -98,7 +155,7 @@ $$-\frac{\partial p}{\partial x}= \frac{\rho}{A} \frac{\partial u}{\partial t}$$
 Zachowanie masy
 $$-\frac{\partial p}{\partial x}= \frac{\rho}{A} \frac{\partial u}{\partial t}$$
 
-
+%impeadanc
 
 
 
@@ -151,7 +208,7 @@ przyjecie że w fale w symulacji to plane waves.
 
 
 
-jesli przeformułujemy równanie [] 
+jesli przeformułujemy równanie  
 
 otrzymamy
 
@@ -180,7 +237,7 @@ $$p_i$$
 
 
 
-\subsection{model źródło-filtr}
+\subsection{Model źródło-filtr}
 
 Na podstawie wcześniej przyjętych założeń można stwierdzić
 że symulowany system jest LTI (linear time-invariant) 
@@ -198,7 +255,7 @@ Biorąc pod uwagę powyższe własności fizycznych wypo
 
 
 
-\subsection{źródło}
+\subsection{Źródło}
 
 źródło
 
@@ -226,7 +283,18 @@ two-mass model
 
 
 
-\subsection{funkcja przekroju}
+\subsection{Funkcja przekroju}
+
+Funkcja przekroju jest formą uproszczenia wpływu kształtu traktu na podany przez głośnie żródło. 
+Na podstawie wzorów (tu podac wczęsniej wyprowadzone wzory),
+dla formy sygnału mowy największe znaczenie ma szerokość przekroju.
+Więc stosowana jest szerokość traktu dla 
+
+Zazwyczaj oznaczana jest jako $A[x]$ gdzie $x$ jest odległością od głośni do końca tarktu. 
+Przykład:
+% tu można własny trakt jakiś wygnerowa na przykład z kwadratami
+
+Pozyskiwana jest z reguły emirycznie na podstawie mri [tu zacytować badania fanta]
 
 
 
@@ -234,7 +302,8 @@ two-mass model
 
 
 
-\subsection{formanty}
+
+\subsection{Sygnał mowy}
 
 
 %wytłumaczyć f0,f1.. od czego zależne na podstawie powyższej teroii
